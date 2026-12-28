@@ -186,7 +186,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-22",
+   "date": "2026-12-28",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -203,7 +203,7 @@
     "bench": true,
     "what": "119.4 to 119.6 in the project’s own display benchmark, at full resolution on a 120 Hz screen. There is no desktop measurement, so it earns half."
    },
-   "claim": "Version 1.0.0 lists eight speakers, Wi-Fi, AirDrop, Bluetooth, touch, the keyboard cover, hardware video decoding and an external display.",
+   "claim": "Version 1.1.0 adds Touch ID. Version 1.0.0 lists eight speakers, Wi-Fi, AirDrop, Bluetooth, touch, the keyboard cover, hardware video decoding and an external display.",
    "confirmed": "No outside test found. Coverage repeats the release notes.",
    "limits": "You build it yourself. There is no ready-made image.",
    "github": [
@@ -219,7 +219,7 @@
    "platform": "Raspberry Pi",
    "kind": "native",
    "os": "macOS 27.2.1",
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -227,17 +227,17 @@
     "net": "y",
     "sound": "p",
     "input": "y",
-    "bt": "p",
-    "sleep": "u"
+    "bt": "y",
+    "sleep": "p"
    },
    "fps": {
     "show": "60",
     "points": 1,
     "what": "59.6 while dragging a Finder window at 1080p, with a 116 peak in a small window. An earlier build, from Dec 16, managed about 18 while dragging."
    },
-   "claim": "Two HDMI screens, Safari, Wi-Fi and Ethernet work. It also runs on the Compute Module 5 and the Pi 500+.",
+   "claim": "Two HDMI screens, Safari, Wi-Fi, Ethernet and Bluetooth work. It also runs on the Compute Module 5 and the Pi 500+.",
    "confirmed": "No outside frame rate or feature test found.",
-   "limits": "HDMI sound can be missing after startup, Bluetooth can take several tries, and new shaders cause pauses.",
+   "limits": "HDMI sound is only partly done. Sleep works on the Pi 500+ and on a Pi 5 that starts from a USB disk, but waking with the Pi 5’s power button is untested. New shaders cause pauses.",
    "github": [
     "https://github.com/Cosmo/pectin"
    ],
@@ -346,8 +346,8 @@
    "project": "yzddmr6",
    "platform": "Android tablets",
    "kind": "native",
-   "os": "macOS 27.3 beta",
-   "date": "2026-12-13",
+   "os": "macOS 27.3.1",
+   "date": "2026-12-28",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -359,13 +359,13 @@
     "sleep": "p"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "Not measured. The developer gives the 120 Hz refresh rate only."
+    "show": "112",
+    "points": 1,
+    "what": "112 while dragging a window and 115 while scrolling a web page on the Pad 2 Pro’s 120 Hz screen, by the project’s own count for version 1.0.0. There’s no figure for the Pad 3."
    },
-   "claim": "All eight cores, six speakers, the stylus and the keyboard cover work in version 0.9.1.",
+   "claim": "All eight cores, six speakers, the stylus, the keyboard cover and external displays up to 5K work in version 1.0.0.",
    "confirmed": "No outside test found. The claim that it runs between an M2 and an M3 has no benchmark behind it.",
-   "limits": "No external display. Some USB devices can reset the tablet, and graphics occasionally freeze.",
+   "limits": "You install it yourself, and the tablet downloads Apple’s files during setup. Online system updates and FileVault aren’t supported yet, and only Arm apps run.",
    "github": [
     "https://github.com/yzddmr6/onepluspad-2pro-macos"
    ],

@@ -337,7 +337,11 @@
    "confirmed": "Unproven. The developer hasn’t said how it boots. A separate public project for the same laptop records unfinished graphics.",
    "limits": "No sound and no sleep.",
    "github": [],
-   "art": "laptop"
+   "art": "laptop",
+   "seen": {
+    "name": "Sinister’s post on X",
+    "url": "https://x.com/SinisterX010/status/2131087525062279260"
+   }
   },
   {
    "id": "pad8",
@@ -491,7 +495,11 @@
    "confirmed": "The video shows only the language screen of Setup Assistant, so a working desktop is unproven. The code isn’t public.",
    "limits": "No Wi-Fi driver and no full graphics acceleration.",
    "github": [],
-   "art": "board"
+   "art": "board",
+   "seen": {
+    "name": "KOCPC’s article on QiuChenly’s posts",
+    "url": "https://en.kocpc.com.tw/archives/26677"
+   }
   },
   {
    "id": "ally",
@@ -520,7 +528,11 @@
    "confirmed": "Only the author’s own write-up.",
    "limits": "Keyboard and mouse lag badly. The graphics chip has no macOS driver.",
    "github": [],
-   "art": "handheld"
+   "art": "handheld",
+   "seen": {
+    "name": "Dipan Saha’s write-up on The Backdash",
+    "url": "https://thebackdash.com/tech/installing-macos-on-the-rog-ally/"
+   }
   },
   {
    "id": "deck",
@@ -549,7 +561,11 @@
    "confirmed": "Only the modder’s own posts, as reported by the press.",
    "limits": "No graphics acceleration, and no newer update found since 2024.",
    "github": [],
-   "art": "handheld"
+   "art": "handheld",
+   "seen": {
+    "name": "AppleInsider’s article with the modder’s post",
+    "url": "https://appleinsider.com/articles/24/10/06/macos-sequoia-can-run-on-valves-steam-deck-with-hacks"
+   }
   },
   {
    "id": "pilinux",

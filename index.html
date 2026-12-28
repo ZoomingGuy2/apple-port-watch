@@ -59,6 +59,7 @@ i.u{box-shadow:inset 0 0 0 1.5px var(--hair);color:var(--soft)}i.u svg{opacity:.
 .foot>*{white-space:nowrap}.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px;margin-top:10px}
 .foot a,.watch a{color:var(--blue);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 a:hover{text-decoration:underline;text-underline-offset:4px}
+.out{width:11px;height:11px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .priv{color:var(--soft);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:7px}
 .priv svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 details{border-top:1px solid var(--hair);margin-top:6px}
@@ -191,6 +192,10 @@ const top1=p=>!p.fps.show?-1000:parseFloat(p.fps.show)-(p.fps.bench?500:0); // b
 const order={score:(a,b)=>b.s-a.s||top1(b)-top1(a),fps:(a,b)=>top1(b)-top1(a)||b.s-a.s,date:(a,b)=>(b.date||'').localeCompare(a.date||'')||b.s-a.s};
 const ranked=k=>D.ports.filter(p=>p.kind===k).map(p=>({...p,s:score(p)})).sort(order.score).map((p,i)=>({...p,r:i+1}));
 const link=g=>g.length?g.map(u=>`<a href="${url(u)}">${g.length>1?esc(u.split('/')[4])+' on GitHub':'GitHub'}</a>`).join(''):'<span class="priv"><svg viewBox="0 0 16 16"><rect x="2.500" y="7" width="11" height="7.500" rx="2"/><path d="M5 7V4.800a3 3 0 016 0V7"/></svg>Private build</span>';
+const proof=p=>{
+ const t=PROOF[p.proof][1],q=p.proof==='claim'&&p.seen;
+ return q&&/^https:\/\/[a-z0-9.-]+\//i.test(q.url)?`<a href="${esc(q.url)}" aria-label="${esc(t)}: ${esc(q.name)}" title="${esc(q.name)}">${esc(t)}<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 2h6.500v6.500M10 2L2 10"/></svg></a>`:`<span style="color:var(--soft)">${esc(t)}</span>`;
+}; // only this label may link outside GitHub
 const feat=(f,p)=>{
  const v=p.f[f.key];return `<li><i class="${v}" role="img" aria-label="${esc(f.label)} ${WORD[v]}" title="${esc(f.label)} ${WORD[v]}"><svg viewBox="0 0 24 24">${ICON[f.key]}</svg></i></li>`;
 };
@@ -198,7 +203,7 @@ const fpsTile=p=>{const s=p.fps.show,c=!s?'u':p.fps.points===1?'y':'p',t=s?`${es
 const words=p=>[['Works','y'],['Partly','p'],['Doesn’t work','n'],['Not stated','u']].map(([t,v])=>{const l=D.features.filter(f=>p.f[f.key]===v).map(f=>f.label);return l.length?`<dt>${t}</dt><dd>${l.map(esc).join(', ')}</dd>`:''}).join('');
 const row=p=>`<li class="port card"><div class="top">${art(p)}<div><span class="no">No. ${p.r}</span><h3>${esc(p.name)}</h3><p>${esc(p.project)}<br>${esc(p.os)}</p></div>${ring(p.s,'sm')}</div>
 <ul class="feats">${fpsTile(p)}${D.features.filter(f=>f.key!=='fps').map(f=>feat(f,p)).join('')}</ul>
-<div class="foot">${link(p.github)}<span style="color:var(--soft)">${PROOF[p.proof][1]}</span></div>
+<div class="foot">${link(p.github)}${proof(p)}</div>
 <details data-id="${esc(p.id)}"><summary>Details</summary><dl><dt>Frame rate</dt><dd>${esc(p.fps.what)}</dd>${words(p)}<dt>The project says</dt><dd>${esc(p.claim)}</dd><dt>Checked by others</dt><dd>${esc(p.confirmed)}</dd><dt>Limits</dt><dd>${esc(p.limits)}</dd><dt>As of</dt><dd>${day(p.date)}</dd></dl></details></li>`;
 let shown='';
 const draw=()=>{

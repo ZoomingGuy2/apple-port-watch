@@ -17,6 +17,7 @@ Edit `ports.json` and open a pull request. The easiest start is to copy an exist
 | `kind` | `native` if Apple's kernel runs directly on the hardware, `layer` if another system runs underneath |
 | `date` | When the entry was last true, as `YYYY-MM-DD`, or `null` |
 | `proof` | `seen` if someone outside the project ran this version or one with the same features and speed, `older` if they ran only an older build, `code` if only the project says so and its code is public, `claim` if it's one person's word |
+| `seen` | Only with `claim`: the `name` and `url` of the page where the claim was made. The label on the site links there. Use the person's own post where you can. It's the only link that may go outside GitHub |
 | `f` | Each feature: `y` works, `p` partly, `n` doesn't work, `u` not stated |
 | `fps` | `show` is the figure or `null`, `points` is explained below, and `what` says what was measured. Add `"bench": true` if it comes from a benchmark |
 | `claim`, `confirmed`, `limits` | One or two plain sentences each |

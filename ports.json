@@ -1,68 +1,186 @@
 {
  "checked": "2026-12-28",
- "features": [
-  {
-   "key": "desktop",
-   "label": "Desktop",
-   "weight": 25,
-   "about": "Boots to a desktop you can use"
+ "systems": {
+  "macos": {
+   "features": [
+    {
+     "key": "desktop",
+     "label": "Desktop",
+     "weight": 25,
+     "about": "Boots to a desktop you can use"
+    },
+    {
+     "key": "gpu",
+     "label": "Graphics",
+     "weight": 20,
+     "about": "The graphics chip draws it, through Metal"
+    },
+    {
+     "key": "fps",
+     "label": "FPS",
+     "weight": 20,
+     "about": "Measured frame rate, not the screen’s refresh rate"
+    },
+    {
+     "key": "net",
+     "label": "Network",
+     "weight": 10,
+     "about": "Wi-Fi counts in full, wired only counts half"
+    },
+    {
+     "key": "sound",
+     "label": "Sound",
+     "weight": 10,
+     "about": "Speakers or HDMI sound"
+    },
+    {
+     "key": "input",
+     "label": "Input",
+     "weight": 5,
+     "about": "Touch, keyboard, mouse or trackpad"
+    },
+    {
+     "key": "bt",
+     "label": "Bluetooth",
+     "weight": 5,
+     "about": "Pairs with accessories"
+    },
+    {
+     "key": "sleep",
+     "label": "Sleep",
+     "weight": 5,
+     "about": "Sleeps and wakes"
+    }
+   ],
+   "platforms": [
+    "Android tablets",
+    "Raspberry Pi",
+    "Arm PCs",
+    "Apple devices",
+    "Wii and Wii U",
+    "PlayStation",
+    "Handheld PCs",
+    "Other hardware"
+   ],
+   "watch": [
+    {
+     "name": "Dell Latitude 7455",
+     "what": "macOS 27.3 work has started, with no result published yet.",
+     "github": [
+      "https://github.com/haol666/UniXNU-latitude-7455"
+     ]
+    },
+    {
+     "name": "Orange Pi 5",
+     "what": "A port based on Pectin that its own page says doesn’t boot yet.",
+     "github": [
+      "https://github.com/lume-cyber/MacOSOrange"
+     ]
+    },
+    {
+     "name": "Any x86 PC (Stela)",
+     "what": "Translated the Arm version of macOS 27 for ordinary PCs. Its author withdrew it on Nov 22.",
+     "github": [
+      "https://github.com/tylertms/Stela"
+     ]
+    }
+   ]
   },
-  {
-   "key": "gpu",
-   "label": "Graphics",
-   "weight": 20,
-   "about": "The graphics chip draws it, through Metal"
-  },
-  {
-   "key": "fps",
-   "label": "FPS",
-   "weight": 20,
-   "about": "Measured frame rate, not the screen’s refresh rate"
-  },
-  {
-   "key": "net",
-   "label": "Network",
-   "weight": 10,
-   "about": "Wi-Fi counts in full, wired only counts half"
-  },
-  {
-   "key": "sound",
-   "label": "Sound",
-   "weight": 10,
-   "about": "Speakers or HDMI sound"
-  },
-  {
-   "key": "input",
-   "label": "Input",
-   "weight": 5,
-   "about": "Touch, keyboard, mouse or trackpad"
-  },
-  {
-   "key": "bt",
-   "label": "Bluetooth",
-   "weight": 5,
-   "about": "Pairs with accessories"
-  },
-  {
-   "key": "sleep",
-   "label": "Sleep",
-   "weight": 5,
-   "about": "Sleeps and wakes"
+  "ios": {
+   "features": [
+    {
+     "key": "desktop",
+     "label": "Home Screen",
+     "weight": 25,
+     "about": "Boots to a Home Screen you can use"
+    },
+    {
+     "key": "gpu",
+     "label": "Graphics",
+     "weight": 20,
+     "about": "The graphics chip draws it, through Metal"
+    },
+    {
+     "key": "fps",
+     "label": "FPS",
+     "weight": 20,
+     "about": "Measured while swiping or scrolling, not the screen’s refresh rate"
+    },
+    {
+     "key": "net",
+     "label": "Wi-Fi",
+     "weight": 10,
+     "about": "Joins a network and gets online"
+    },
+    {
+     "key": "sound",
+     "label": "Sound",
+     "weight": 10,
+     "about": "Speakers or headphones"
+    },
+    {
+     "key": "cell",
+     "label": "Calls and data",
+     "weight": 10,
+     "about": "Phones only. Left out of the total elsewhere"
+    },
+    {
+     "key": "input",
+     "label": "Touch",
+     "weight": 5,
+     "about": "Touch and buttons, or a keyboard and mouse"
+    },
+    {
+     "key": "bt",
+     "label": "Bluetooth",
+     "weight": 5,
+     "about": "Pairs with accessories"
+    },
+    {
+     "key": "sleep",
+     "label": "Sleep",
+     "weight": 5,
+     "about": "Sleeps and wakes"
+    }
+   ],
+   "platforms": [
+    "Google Pixel",
+    "Samsung Galaxy",
+    "Xiaomi, POCO and Redmi",
+    "Other Android phones",
+    "Tablets",
+    "Game consoles",
+    "Raspberry Pi"
+   ],
+   "watch": [
+    {
+     "name": "Lenovo Legion Y700 Gen 4",
+     "what": "Work on iPadOS 27.2.1 has started. We couldn’t open its status notes, so it isn’t ranked.",
+     "github": [
+      "https://github.com/Xran66/unixnu-elden"
+     ]
+    },
+    {
+     "name": "Samsung Galaxy Tab S7+",
+     "what": "An iPadOS 27 port that its author has paused and offers for others to continue.",
+     "github": [
+      "https://github.com/BearTS/UniXNU-gts7xlwifi-ipados27"
+     ]
+    },
+    {
+     "name": "Xiaomi Pad 5",
+     "what": "Starts iPadOS 16.6.1 with graphics and touch. Reports of Wi-Fi and sound aren’t tied to this public code, so it isn’t ranked.",
+     "github": [
+      "https://github.com/zzweiqing/UniXNU-nabu"
+     ]
+    }
+   ]
   }
- ],
- "platforms": [
-  "Android tablets",
-  "Raspberry Pi",
-  "Arm PCs",
-  "Apple devices",
-  "Wii and Wii U",
-  "PlayStation",
-  "Handheld PCs",
-  "Other hardware"
- ],
+ },
  "ports": [
   {
    "id": "sheng",
+   "system": "macos",
    "name": "Xiaomi Pad 6S Pro",
    "project": "UniXNU",
    "platform": "Android tablets",
@@ -95,6 +213,7 @@
   },
   {
    "id": "pectin",
+   "system": "macos",
    "name": "Raspberry Pi 5",
    "project": "Pectin",
    "platform": "Raspberry Pi",
@@ -126,6 +245,7 @@
   },
   {
    "id": "malum",
+   "system": "macos",
    "name": "Raspberry Pi 5",
    "project": "Project Malum",
    "platform": "Raspberry Pi",
@@ -157,6 +277,7 @@
   },
   {
    "id": "oppomini",
+   "system": "macos",
    "name": "Oppo Pad Mini",
    "project": "GuangYiDing",
    "platform": "Android tablets",
@@ -188,6 +309,7 @@
   },
   {
    "id": "ipad",
+   "system": "macos",
    "name": "iPad Pro 11-inch (2020)",
    "project": "macOS on iPad",
    "platform": "Apple devices",
@@ -219,6 +341,7 @@
   },
   {
    "id": "oneplus",
+   "system": "macos",
    "name": "OnePlus Pad 2 Pro / Pad 3",
    "project": "yzddmr6",
    "platform": "Android tablets",
@@ -250,6 +373,7 @@
   },
   {
    "id": "astra",
+   "system": "macos",
    "name": "System76 Thelio Astra",
    "project": "macos-on-ampere",
    "platform": "Arm PCs",
@@ -281,6 +405,7 @@
   },
   {
    "id": "a16",
+   "system": "macos",
    "name": "Asus Zenbook A16",
    "project": "Snapintosh",
    "platform": "Arm PCs",
@@ -312,6 +437,7 @@
   },
   {
    "id": "yoga",
+   "system": "macos",
    "name": "Lenovo Yoga Slim 7x",
    "project": "Sinister",
    "platform": "Arm PCs",
@@ -345,6 +471,7 @@
   },
   {
    "id": "pad8",
+   "system": "macos",
    "name": "Xiaomi Pad 8 Pro",
    "project": "Leo Zhang",
    "platform": "Android tablets",
@@ -376,6 +503,7 @@
   },
   {
    "id": "wiiu",
+   "system": "macos",
    "name": "Wii U",
    "project": "Wiintosh",
    "platform": "Wii and Wii U",
@@ -407,6 +535,7 @@
   },
   {
    "id": "wii",
+   "system": "macos",
    "name": "Wii",
    "project": "wiiMac and Wiintosh",
    "platform": "Wii and Wii U",
@@ -439,6 +568,7 @@
   },
   {
    "id": "ps5",
+   "system": "macos",
    "name": "PlayStation 5",
    "project": "ps5-hackintosh",
    "platform": "PlayStation",
@@ -470,6 +600,7 @@
   },
   {
    "id": "rk3588",
+   "system": "macos",
    "name": "Orange Pi 5 Plus",
    "project": "QiuChenly",
    "platform": "Other hardware",
@@ -503,6 +634,7 @@
   },
   {
    "id": "ally",
+   "system": "macos",
    "name": "Asus ROG Ally (2023)",
    "project": "Dipan Saha",
    "platform": "Handheld PCs",
@@ -536,6 +668,7 @@
   },
   {
    "id": "deck",
+   "system": "macos",
    "name": "Steam Deck",
    "project": "Deckintosh",
    "platform": "Handheld PCs",
@@ -569,6 +702,7 @@
   },
   {
    "id": "pilinux",
+   "system": "macos",
    "name": "Raspberry Pi 5",
    "project": "MacOS-on-Raspberry-Pi",
    "platform": "Raspberry Pi",
@@ -600,6 +734,7 @@
   },
   {
    "id": "idroid",
+   "system": "macos",
    "name": "Oppo Pad 5",
    "project": "iDroid",
    "platform": "Android tablets",
@@ -631,6 +766,7 @@
   },
   {
    "id": "xnulinux",
+   "system": "macos",
    "name": "Nvidia DGX Spark",
    "project": "XNULinux",
    "platform": "Arm PCs",
@@ -662,6 +798,7 @@
   },
   {
    "id": "iphone",
+   "system": "macos",
    "name": "iPhone XS Max",
    "project": "Duy Tran",
    "platform": "Apple devices",
@@ -690,29 +827,503 @@
     "https://github.com/khanhduytran0/MacWSBootingGuide"
    ],
    "art": "phone"
-  }
- ],
- "watch": [
-  {
-   "name": "Dell Latitude 7455",
-   "what": "macOS 27.3 work has started, with no result published yet.",
-   "github": [
-    "https://github.com/haol666/UniXNU-latitude-7455"
-   ]
   },
   {
-   "name": "Orange Pi 5",
-   "what": "A port based on Pectin that its own page says doesn’t boot yet.",
+   "id": "pixel5",
+   "system": "ios",
+   "name": "Pixel 5",
+   "project": "NamiOS",
+   "platform": "Google Pixel",
+   "kind": "native",
+   "os": "iOS 16.7.16",
+   "date": "2026-12-14",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": "80–90",
+    "points": 1,
+    "what": "80 to 90 on the Lock Screen, Home Screen, Control Center, Settings and in apps, by the project’s own count. It doesn’t say how it counted. An October build managed about 20 while scrolling Settings."
+   },
+   "claim": "Calls with sound both ways, mobile data, texts, Wi-Fi, Bluetooth, cameras, the passcode and Touch ID work.",
+   "confirmed": "No outside test found.",
+   "limits": "It erases Android. Sleep works but still needs tuning.",
    "github": [
-    "https://github.com/lume-cyber/MacOSOrange"
-   ]
+    "https://github.com/DenialOfGravity/ios-redfin"
+   ],
+   "art": "phone"
   },
   {
-   "name": "Any x86 PC (Stela)",
-   "what": "Translated the Arm version of macOS 27 for ordinary PCs. Its author withdrew it on Nov 22.",
+   "id": "pixel9pro",
+   "system": "ios",
+   "name": "Pixel 9 Pro",
+   "project": "iTensor",
+   "platform": "Google Pixel",
+   "kind": "native",
+   "os": "iOS 27.2",
+   "date": "2026-12-25",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "y",
+    "input": "y",
+    "bt": "p",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "55–60",
+    "points": 1,
+    "what": "55 to 60 or more while swiping, by the project’s own count. The screen runs at 120 Hz."
+   },
+   "claim": "Calls, mobile data on Verizon, Wi-Fi and both speakers work, with Metal on the Tensor G4’s graphics chip.",
+   "confirmed": "No outside test found.",
+   "limits": "The camera and setting a passcode don’t work. Mobile data is slow. Bluetooth starts, but no pairing test is listed.",
    "github": [
-    "https://github.com/tylertms/Stela"
-   ]
+    "https://github.com/appmeloncreator/iTensor"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "switch",
+   "system": "ios",
+   "name": "Nintendo Switch (OLED)",
+   "project": "ios-on-switch-lmao",
+   "platform": "Game consoles",
+   "kind": "native",
+   "os": "iPadOS 27",
+   "date": "2026-12-27",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "x",
+    "input": "y",
+    "bt": "y",
+    "sleep": "y"
+   },
+   "fps": {
+    "show": "60",
+    "points": 0.5,
+    "what": "The project says the interface draws at 60. It doesn’t say what it measured, so the figure earns half.",
+    "vague": true
+   },
+   "claim": "Wi-Fi, Bluetooth, sound, Joy-Con controllers, sleep, Safari and the App Store work. iPadOS 17 runs too.",
+   "confirmed": "No outside test found.",
+   "limits": "It can stutter under load. TV output and the older Switch models are still being tested. iMessage and FaceTime don’t work.",
+   "github": [
+    "https://github.com/brunostjohn/ios-on-switch-lmao"
+   ],
+   "art": "hybrid"
+  },
+  {
+   "id": "pixel3",
+   "system": "ios",
+   "name": "Pixel 3",
+   "project": "pixel3-ios",
+   "platform": "Google Pixel",
+   "kind": "native",
+   "os": "iOS 16.7.16",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "n",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "60",
+    "points": 1,
+    "what": "About 60 in the interface, by the project’s own count. A 2D game test ran at 60.6 and a web graphics test at 59.1."
+   },
+   "claim": "The speaker, Wi-Fi, Bluetooth audio, vibration, the passcode and the fingerprint reader work.",
+   "confirmed": "No outside test found.",
+   "limits": "No calls or mobile data, and no microphone. The camera works in part, and Wi-Fi uses the 2.4 GHz band only.",
+   "github": [
+    "https://github.com/andyleenz/pixel3-ios"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "s20",
+   "system": "ios",
+   "name": "Galaxy S20 (Exynos)",
+   "project": "Jesvi-iOS",
+   "platform": "Samsung Galaxy",
+   "kind": "native",
+   "os": "iOS 16.5",
+   "date": "2026-11-21",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "120",
+    "points": 0.5,
+    "what": "The project says it hits 120. It doesn’t say what it measured, and 120 is also the screen’s refresh rate, so the figure earns half.",
+    "vague": true
+   },
+   "claim": "Calls, texts, mobile data, Wi-Fi, Bluetooth, cameras, sound and the passcode work.",
+   "confirmed": "No outside test found.",
+   "limits": "Touch ID doesn’t unlock the phone. App Store downloads, iMessage and FaceTime don’t work.",
+   "github": [
+    "https://github.com/jesvi-eulah/Jesvi-iOS"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "realme8i",
+   "system": "ios",
+   "name": "realme 8i",
+   "project": "Open Mapple",
+   "platform": "Other Android phones",
+   "kind": "native",
+   "os": "iOS 16.7.16",
+   "date": "2026-11-27",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured for the interface, which the project calls slow. The camera preview runs at 23."
+   },
+   "claim": "Calls, texts, Wi-Fi, Bluetooth, sound and the camera work.",
+   "confirmed": "No outside test found.",
+   "limits": "The interface is slow. A version based on iOS 18.7.10 isn’t finished.",
+   "github": [
+    "https://github.com/open-mapple/manifest"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "pocox5",
+   "system": "ios",
+   "name": "POCO X5 Pro 5G",
+   "project": "HakiOS",
+   "platform": "Xiaomi, POCO and Redmi",
+   "kind": "native",
+   "os": "iOS 16.5",
+   "date": "2026-11-04",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "p",
+    "net": "y",
+    "sound": "y",
+    "cell": "p",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "89–101",
+    "points": 1,
+    "what": "89 to 91 while scrolling Settings and 101 while swiping pages, at full resolution, from the project’s own measurements. At a lower resolution, Settings reached 118 to 120."
+   },
+   "claim": "Wi-Fi, speakers, the microphone, both cameras and vibration work.",
+   "confirmed": "No outside test found.",
+   "limits": "No Bluetooth or video recording. Mobile service and charging work in part.",
+   "github": [
+    "https://github.com/oosexgang/hakios-xnu-kernel"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "note8",
+   "system": "ios",
+   "name": "Galaxy Note8",
+   "project": "Scion",
+   "platform": "Samsung Galaxy",
+   "kind": "native",
+   "os": "iOS 16.5",
+   "date": "2026-12-08",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "p",
+    "net": "y",
+    "sound": "y",
+    "cell": "u",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "56",
+    "points": 1,
+    "what": "56 while scrolling, by the project’s own count."
+   },
+   "claim": "Sound, Wi-Fi, Bluetooth audio, vibration, sensors and the passcode work.",
+   "confirmed": "No outside test found.",
+   "limits": "Metal works in part. Nothing is said about calls.",
+   "github": [
+    "https://github.com/olivia-hye/scion-greatlte"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "f5pro",
+   "system": "ios",
+   "name": "POCO F5 Pro / Redmi K60",
+   "project": "HakiOS",
+   "platform": "Xiaomi, POCO and Redmi",
+   "kind": "native",
+   "os": "iOS 27.2",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "p",
+    "input": "y",
+    "bt": "p",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Metal graphics, Wi-Fi and sound work.",
+   "confirmed": "No outside test found.",
+   "limits": "Mobile service is in progress, and Bluetooth audio isn’t finished.",
+   "github": [
+    "https://github.com/xNekom/hakios-mondrian"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "j3",
+   "system": "ios",
+   "name": "Galaxy J3 (2016)",
+   "project": "m0xnu",
+   "platform": "Samsung Galaxy",
+   "kind": "native",
+   "os": "iOS 9.3.5",
+   "date": "2026-12-28",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "p",
+    "sound": "y",
+    "cell": "n",
+    "input": "y",
+    "bt": "n",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": "35–50",
+    "points": 0.5,
+    "what": "35 to 50 with the graphics chip drawing the interface, by the project’s own count."
+   },
+   "claim": "Sound, touch and 2.4 GHz Wi-Fi work, on a low-cost phone from 2016.",
+   "confirmed": "No outside test found.",
+   "limits": "No Bluetooth or mobile service. The camera shows black. The power button turns the screen off and on, but deeper sleep isn’t described.",
+   "github": [
+    "https://github.com/Master2388/Samsung_Galaxy_J320FN_IOS"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "flame",
+   "system": "ios",
+   "name": "Pixel 4",
+   "project": "ios-flame",
+   "platform": "Google Pixel",
+   "kind": "native",
+   "os": "iOS 16.7.16",
+   "date": "2026-10-22",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "n",
+    "cell": "n",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "20–26",
+    "points": 0.25,
+    "what": "About 20 to 26 while swiping between Home Screen pages, by the project’s own count."
+   },
+   "claim": "Metal graphics, Wi-Fi, touch, Safari, Notes and Photos work.",
+   "confirmed": "No outside test found.",
+   "limits": "No sound, video, Bluetooth, calls, camera or Face ID.",
+   "github": [
+    "https://github.com/NWylynko/ios-flame"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "shengpad",
+   "system": "ios",
+   "name": "Xiaomi Pad 6S Pro",
+   "project": "UniXNU",
+   "platform": "Tablets",
+   "kind": "native",
+   "os": "iPadOS 27.0.1",
+   "date": "2026-12-22",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "u",
+    "sound": "u",
+    "cell": "x",
+    "input": "y",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured on iPadOS."
+   },
+   "claim": "The same project that runs macOS on this tablet also starts iPadOS, with graphics and touch.",
+   "confirmed": "No outside test found.",
+   "limits": "The project says its iPadOS versions haven’t been kept up lately and still need testing. In October, Wi-Fi, sound and sleep didn’t work.",
+   "github": [
+    "https://github.com/UniXNU/UniXNU-sheng"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "pipad",
+   "system": "ios",
+   "name": "Raspberry Pi 5",
+   "project": "ipados-rpi5",
+   "platform": "Raspberry Pi",
+   "kind": "native",
+   "os": "iPadOS 16.6.1",
+   "date": "2026-11-11",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "n",
+    "net": "p",
+    "sound": "n",
+    "cell": "x",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. The project copies each picture to the screen 10 times a second by default and calls 30 smoother."
+   },
+   "claim": "Safari browses the web, with a USB keyboard and mouse.",
+   "confirmed": "No outside test found.",
+   "limits": "The processor draws everything. It gets online only through an iPhone’s hotspot over USB, with no Wi-Fi, Bluetooth, Ethernet or sound.",
+   "github": [
+    "https://github.com/techmaster2013/ipados-rpi5"
+   ],
+   "art": "board"
+  },
+  {
+   "id": "idroidios",
+   "system": "ios",
+   "name": "Most 64-bit Android phones",
+   "project": "iDroid",
+   "platform": "Other Android phones",
+   "kind": "layer",
+   "os": "iOS 27.2.1",
+   "date": "2026-12-22",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "u",
+    "input": "y",
+    "bt": "p",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "115–120",
+    "points": 1,
+    "what": "115 to 120 while scrolling Settings on a phone with a 120 Hz screen, by the project’s own count. Other phones will differ."
+   },
+   "claim": "iOS runs as an ordinary Android app on phones with 8 GB of memory, with sound, touch, sensors and Android’s own internet connection.",
+   "confirmed": "Macworld ran it on a Galaxy S26 Ultra on Dec 22. Safari and Notes were smooth, and the camera switched lenses. It didn’t give the version or a frame rate.",
+   "limits": "No Apple Account, App Store downloads or Apple Music. Bluetooth headsets need Android 17.",
+   "github": [
+    "https://github.com/tiann/iDroid"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "oneios",
+   "system": "ios",
+   "name": "Galaxy S24 Ultra",
+   "project": "OneiOS",
+   "platform": "Samsung Galaxy",
+   "kind": "layer",
+   "os": "iOS 27.3",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "p",
+    "cell": "p",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "52",
+    "points": 0.5,
+    "what": "52 on average across 295 sessions that phones reported to a community tracker. Short bursts reach 88 to 95. The Galaxy S25 averaged 60 across 325 sessions."
+   },
+   "claim": "Wi-Fi, Bluetooth, cameras, the S Pen and AirDrop work.",
+   "confirmed": "No outside test of the features found. The session figures come from people running it.",
+   "limits": "It needs root access. Sound crackles, and calls and mobile service are in progress.",
+   "github": [
+    "https://github.com/akshaynexus/OneiOS"
+   ],
+   "art": "phone"
   }
  ]
 }

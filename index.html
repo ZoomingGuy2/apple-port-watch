@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>macOS port watch</title>
+<meta name="description" content="Unofficial macOS ports to other hardware, from the Raspberry Pi to Android tablets, ranked by what works, with measured fps and a link to each project.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='28' height='22' rx='5' fill='%230862cf'/%3E%3Cpath d='M2 20c8-8 14 4 28-5v7a5 5 0 01-5 5H7a5 5 0 01-5-5z' fill='%23ff9b7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3f3f6;--card:#fff;--ink:#17171b;--soft:#62626b;--hair:#e3e3e9;--well:#eeeef2;--blue:#0862cf;--on:#17171b;--onink:#fff;--half:#d3e3f8;--halfink:#0b4a99;--shade:0 1px 2px #1a1a2e0a,0 12px 32px #1a1a2e0d;--glow:#dfe9f7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0b0e;--card:#19191e;--ink:#f4f4f7;--soft:#a3a3ae;--hair:#2c2c34;--well:#26262d;--blue:#6db0ff;--on:#f4f4f7;--onink:#17171b;--half:#1f3a5c;--halfink:#a9d0ff;--shade:none;--glow:#14253c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0e;--card:#19191e;--ink:#f4f4f7;--soft:#a3a3ae;--hair:#2c2c34;--well:#26262d;--blue:#6db0ff;--on:#f4f4f7;--onink:#17171b;--half:#1f3a5c;--halfink:#a9d0ff;--shade:none;--glow:#14253c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{padding-inline:max(16px,calc((100vw - 1120px)/2))}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(42px,8.4vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+h2{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.035em;font-weight:700}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.022em;font-weight:650}
+svg{display:block}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.card{background:var(--card);border-radius:26px;box-shadow:var(--shade)}
+/* opening */
+header{text-align:center;padding-top:clamp(44px,8vw,96px);background:linear-gradient(var(--glow),var(--bg))}
+header .sub{font-size:clamp(18px,2.4vw,23px);line-height:1.4;color:var(--soft);max-width:31em;margin:18px auto 0;letter-spacing:-.018em}
+#stage{max-width:660px;margin:clamp(24px,5vw,48px) auto 0;animation:rise 1s cubic-bezier(.2,.8,.2,1)}
+#stage svg{width:100%;height:auto}
+@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.97)}}
+.lead{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;margin-top:clamp(14px,3vw,28px)}
+.lead p{color:var(--soft);font-size:15px}.lead h2{font-size:26px;letter-spacing:-.03em}
+.ring{position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.ring svg{position:absolute;left:0;top:0;width:100%;height:100%}.ring b{position:relative;font-weight:700;letter-spacing:-.04em}
+.ring.big{width:76px;height:76px;font-size:27px}.ring.sm{width:54px;height:54px;font-size:19px}
+.ring .t{stroke:var(--well)}.ring .v{stroke:var(--blue)}
+/* controls */
+.bar{padding-block:14px;margin-top:clamp(40px,7vw,76px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.seg{display:flex;background:var(--well);border-radius:14px;padding:3px}
+.seg button{border:0;background:none;color:var(--soft);font:600 15px Inter,Roboto,Arial,sans-serif;letter-spacing:-.01em;min-height:44px;padding:0 20px;border-radius:11px;cursor:pointer;flex:1;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0000001f}
+.picks{display:flex;gap:10px}
+select{appearance:none;border:0;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2386868f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);font:500 16px Inter,Roboto,Arial,sans-serif;min-height:48px;padding:0 40px 0 18px;border-radius:14px;width:100%;text-overflow:ellipsis;box-shadow:var(--shade)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{color:var(--soft);max-width:40em;margin:8px 0 22px;font-size:15px}
+/* ports */
+#ports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.port{padding:22px 22px 8px}
+.top{display:grid;grid-template-columns:92px minmax(0,1fr) 54px;gap:16px;align-items:center}
+.top>svg{width:92px;height:auto}
+.top p{color:var(--soft);font-size:14px;line-height:1.4;margin-top:3px}
+.no{font-weight:600;color:var(--blue);font-size:14px}
+.feats{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:20px}
+.feats li:first-child{grid-column:span 2}
+.feats i{white-space:nowrap;display:flex;align-items:center;justify-content:center;height:40px;border-radius:12px;font-style:normal;font-weight:700;font-size:14px;letter-spacing:-.03em;position:relative}
+.feats svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+i.y{background:var(--on);color:var(--onink)}i.p{background:var(--half);color:var(--halfink)}
+i.n{background:var(--well);color:var(--soft)}i.n svg{opacity:.55}
+i.n::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;margin:-1px 0 0 -13px;background:var(--soft);border-radius:2px;transform:rotate(-45deg)}
+i.u{box-shadow:inset 0 0 0 1.5px var(--hair);color:var(--soft)}i.u svg{opacity:.4}
+.foot>*{white-space:nowrap}.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px;margin-top:10px}
+.foot a,.watch a{color:var(--blue);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.priv{color:var(--soft);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.priv svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+details{border-top:1px solid var(--hair);margin-top:6px}
+summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:500;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 5px 0 0;transition:transform .25s}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+dl{padding:2px 0 16px;font-size:15px}dt{font-weight:600;margin-top:12px}dt:first-child{margin-top:0}dd{color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin:0 0 18px}
+.key li{display:flex;align-items:center;gap:8px;white-space:nowrap}.key i{flex:none;width:24px;height:24px;border-radius:7px;position:relative;display:block}
+.key i.n::after{width:15px;margin-left:-7.5px}
+/* lower */
+section.low{padding-top:clamp(64px,9vw,112px)}
+.low>.intro{color:var(--soft);font-size:19px;max-width:34em;margin:12px 0 26px;letter-spacing:-.018em}
+.fps{padding:28px}
+.fr{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 5em;gap:6px 20px;align-items:center;padding:13px 0}
+.fr b{font-weight:600}.fr span{color:var(--soft);font-size:14px;display:block}
+.fr div.track{background:var(--well);height:14px;border-radius:7px}.fr div.fill{background:linear-gradient(90deg,#2a78dd,#38b6c9);height:14px;border-radius:7px}
+.fr .num{font-size:25px;font-weight:700;letter-spacing:-.04em;text-align:right;white-space:nowrap}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.how .card{padding:28px}.how .card p+p{margin-top:14px}
+.mult{margin-top:20px}.mult li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--hair)}.mult b{font-weight:700;white-space:nowrap}
+.w{display:block;padding:9px 0}.w>div{display:flex;justify-content:space-between;gap:14px;font-size:15px}.w b{font-weight:600}.w span{color:var(--soft)}.w output{font-weight:700}
+input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--blue)}
+.check{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:52px;font-weight:600;border-top:1px solid var(--hair)}
+.check input{width:24px;height:24px;accent-color:var(--blue);flex:none}
+.btn{border:0;background:var(--well);color:var(--blue);font:600 16px Inter,Roboto,Arial,sans-serif;border-radius:24px;min-height:46px;padding:0 24px;cursor:pointer;margin-top:8px}
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}.watch li{padding:24px 24px 12px}.watch p{color:var(--soft);margin-top:6px;font-size:15px}
+footer{color:var(--soft);font-size:14px;padding-block:56px 48px}footer p{max-width:52em}
+@media(max-width:860px){
+ #ports,.how,.watch{grid-template-columns:minmax(0,1fr)}
+ .bar{align-items:stretch;flex-direction:column}.picks label{flex:1}
+}
+@media(max-width:560px){
+ .port{padding:18px 16px 4px}.card{border-radius:22px}
+ .top{grid-template-columns:72px minmax(0,1fr) 54px;gap:12px}.top>svg{width:72px}h3{font-size:18px}
+ .feats{gap:4px}.feats i{height:36px;border-radius:10px;font-size:13px}.feats svg{width:19px;height:19px}
+ .fps,.how .card{padding:20px}.fr{display:flex;flex-wrap:wrap}.fr>div:first-child{flex:1 1 60%}.fr .num{order:2}.fr div.track{order:3;flex:0 0 100%}
+ select{padding:0 34px 0 14px;background-position:right 13px center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f2f5"/><stop offset="1" stop-color="#a9acb6"/></linearGradient>
+<linearGradient id="g-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4c55"/><stop offset="1" stop-color="#1c1d22"/></linearGradient>
+<linearGradient id="g-pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fa07c"/><stop offset="1" stop-color="#146150"/></linearGradient>
+<linearGradient id="g-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ccd0d9"/></linearGradient>
+<radialGradient id="g-shadow"><stop offset="0" stop-color="#10131f" stop-opacity=".34"/><stop offset="1" stop-color="#10131f" stop-opacity="0"/></radialGradient>
+<linearGradient id="s0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123f8f"/><stop offset=".55" stop-color="#3f9bd8"/><stop offset="1" stop-color="#ffd3a6"/></linearGradient>
+<linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5304c"/><stop offset=".6" stop-color="#f58a57"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient>
+<linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5566"/><stop offset=".6" stop-color="#35b0a4"/><stop offset="1" stop-color="#dff3c0"/></linearGradient>
+<linearGradient id="h0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9b7a"/><stop offset="1" stop-color="#d9467a"/></linearGradient>
+<linearGradient id="h1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc06b"/><stop offset="1" stop-color="#c23a5f"/></linearGradient>
+<linearGradient id="h2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fdcae"/><stop offset="1" stop-color="#10788a"/></linearGradient>
+<linearGradient id="d0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3458c9"/><stop offset="1" stop-color="#0f1f5c"/></linearGradient>
+<linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93305f"/><stop offset="1" stop-color="#3d1238"/></linearGradient>
+<linearGradient id="d2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17607a"/><stop offset="1" stop-color="#08283f"/></linearGradient>
+</defs></svg>
+<header class="wrap">
+ <h1>macOS port watch</h1>
+ <p class="sub" id="finding">Unofficial macOS ports to other hardware, ranked by what works.</p>
+ <div id="stage" aria-hidden="true"></div>
+ <div class="lead" id="lead"></div>
+</header>
+<main class="wrap">
+ <div class="bar">
+  <div class="seg" role="group" aria-label="Kind of port"><button id="k-native" aria-pressed="true">Bare metal</button><button id="k-layer" aria-pressed="false">Through a layer</button></div>
+  <div class="picks"><label for="plat"><span class="vh">Platform</span><select id="plat"></select></label><label for="sort"><span class="vh">Sort by</span><select id="sort"><option value="score">Best overall</option><option value="fps">Highest fps</option><option value="date">Newest</option></select></label></div>
+ </div>
+ <p class="note" id="kindnote"></p>
+ <ul class="key" aria-label="Key"><li><i class="y"></i>Works</li><li><i class="p"></i>Partly</li><li><i class="n"></i>Doesn’t work</li><li><i class="u"></i>Not stated</li></ul>
+ <ol id="ports" aria-live="polite"></ol>
+ <section class="low"><h2>Measured on the desktop.</h2><p class="intro">Frames per second, counted while macOS draws its own desktop. No other port here has published a desktop figure.</p><div class="card fps" id="fps"></div></section>
+ <section class="low" id="method"><h2>How the ranking works.</h2><p class="intro">Disagree with it? Move a slider and the list reorders.</p>
+  <div class="how">
+   <div class="card">
+    <p>Working earns a feature’s full points and partly working earns half. No, or not stated, earns nothing.</p>
+    <p>For fps, 55 or more on the desktop earns everything, 25 to 54 earns half, and anything lower earns a quarter. A figure for dragging a window counts ahead of a peak. A benchmark with no desktop figure earns at most half.</p>
+    <p>The total is then multiplied by how well it’s proven. A test of an older build doesn’t prove what a newer one claims.</p>
+    <ul class="mult"><li>Someone outside the project ran this version, or one just like it<b>× 1</b></li><li>An outsider ran only an older build<b>× 0.9</b></li><li>The project’s own claim, with public code<b>× 0.9</b></li><li>One person’s word<b>× 0.7</b></li></ul>
+    <label class="check" for="useproof">Count how well it’s proven<input type="checkbox" id="useproof" checked></label>
+   </div>
+   <div class="card"><div id="weights"></div><button class="btn" id="reset">Reset the points</button></div>
+  </div>
+ </section>
+ <section class="low"><h2>Not there yet, or gone.</h2><ul class="watch" id="watch"></ul></section>
+</main>
+<footer class="wrap"><p id="asof"></p><p style="margin-top:8px">Prototype. Features come from each project’s own notes unless “Checked by others” says otherwise. This site isn’t connected to Apple or any of the projects, and it doesn’t host or link to macOS files.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https:\/\/github\.com\//.test(u)?esc(u):'#';
+const WORD={y:'works',p:'partly works',n:'doesn’t work',u:'not stated'},HALF={y:1,p:.5,n:0,u:0};
+const PROOF={seen:[1,'Run by an outsider'],older:[.9,'Outsider ran an older build'],code:[.9,'Project’s own claim'],claim:[.7,'One person’s word']};
+const ICON={
+ desktop:'<rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M9 20.5h6"/>',
+ gpu:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+ net:'<path d="M3 9.5a13 13 0 0118 0M6.3 13a8.2 8.2 0 0111.4 0M9.6 16.4a3.6 3.6 0 014.8 0"/><path d="M12 19.6v.01" stroke-width="2.6"/>',
+ sound:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path d="M15.500 9a4.300 4.300 0 010 6M18 6.500a8 8 0 010 11"/>',
+ input:'<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10v.01M10.200 10v.01M13.800 10v.01M17.500 10v.01" stroke-width="2.200"/><path d="M8 14.300h8"/>',
+ bt:'<path d="M7 8l10 8-5 4.500v-17L17 8 7 16"/>',
+ sleep:'<path d="M20 14.500A8.300 8.300 0 119.500 4a6.600 6.600 0 0010.500 10.500z"/>'};
+/* drawn devices: a desktop, then the hardware around it */
+const desk=(x,y,w,h,c,r)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 160 106" preserveAspectRatio="xMidYMid slice"><rect width="160" height="106" fill="url(#s${c})"/><circle cx="118" cy="50" r="15" fill="#fff" opacity=".5"/><path d="M0 74C30 46 58 58 84 72s46 10 76-14v48H0z" fill="url(#h${c})"/><path d="M0 92c34-28 66-20 96-6s46 8 64-4v24H0z" fill="url(#d${c})"/><rect width="160" height="5" fill="#fff" opacity=".34"/><g><rect x="29" y="19" width="78" height="50" rx="4" fill="#0b1230" opacity=".2"/><rect x="28" y="17" width="78" height="50" rx="4" fill="#fff"/><path d="M32 17h18v50H32a4 4 0 01-4-4V21a4 4 0 014-4z" fill="#e4e8f0"/><g fill="#aab3c4"><circle cx="33" cy="22" r="1.500"/><circle cx="37.500" cy="22" r="1.500"/><circle cx="42" cy="22" r="1.500"/><rect x="32" y="29" width="13" height="2.500" rx="1.200"/><rect x="32" y="35" width="11" height="2.500" rx="1.200"/><rect x="32" y="41" width="13" height="2.500" rx="1.200"/></g><rect x="56" y="25" width="20" height="16" rx="3" fill="url(#h${c})"/><rect x="80" y="25" width="20" height="16" rx="3" fill="url(#d${c})"/><rect x="56" y="45" width="20" height="16" rx="3" fill="url(#s${c})"/><rect x="80" y="45" width="20" height="16" rx="3" fill="#e4e8f0"/></g><rect x="46" y="90" width="68" height="12" rx="4" fill="#fff" opacity=".42"/><g>${['#fff','#ffb45e','#5cc8a1','#4d8df0','#f0688a','#39404f'].map((f,i)=>`<rect x="${49.500+i*10.500}" y="92" width="8" height="8" rx="2.200" fill="${f}"/>`).join('')}</g></svg>`;
+const sh=(cy,rx)=>`<ellipse cx="120" cy="${cy}" rx="${rx}" ry="9" fill="url(#g-shadow)"/>`;
+const ART={
+ tablet:c=>`${sh(163,104)}<rect x="14" y="10" width="212" height="148" rx="13" fill="url(#g-metal)"/><rect x="15.500" y="11.500" width="209" height="145" rx="11.500" fill="#0c0d11"/>${desk(22,18,196,132,c)}<circle cx="120" cy="14.800" r="1.200" fill="#3a3d48"/>`,
+ laptop:c=>`${sh(158,116)}<rect x="34" y="16" width="172" height="118" rx="9" fill="url(#g-dark)"/><rect x="35.500" y="17.500" width="169" height="116" rx="8" fill="#0c0d11"/>${desk(40,22,160,106,c)}<path d="M8 134h224v7a12 12 0 01-12 10H20a12 12 0 01-12-10z" fill="url(#g-metal)"/><path d="M96 134h48a5 5 0 01-5 5h-38a5 5 0 01-5-5z" fill="#8f929d"/>`,
+ board:c=>`${sh(158,104)}<rect x="22" y="22" width="196" height="130" rx="10" fill="url(#g-pcb)"/><g fill="#0d4a3d"><circle cx="33" cy="33" r="5"/><circle cx="170" cy="33" r="5"/><circle cx="33" cy="141" r="5"/><circle cx="170" cy="141" r="5"/></g><g fill="#d9b45a">${Array.from({length:20},(_,i)=>`<rect x="${46+i*5.800}" y="27" width="3.400" height="3.400" rx=".8"/><rect x="${46+i*5.800}" y="33" width="3.400" height="3.400" rx=".8"/>`).join('')}</g><rect x="74" y="56" width="48" height="48" rx="5" fill="url(#g-metal)"/><rect x="82" y="64" width="32" height="32" rx="7" fill="url(#h${c})"/><rect x="134" y="58" width="26" height="36" rx="3" fill="#1d2026"/><rect x="40" y="62" width="20" height="20" rx="3" fill="#1d2026"/><rect x="134" y="104" width="20" height="16" rx="2" fill="#1d2026"/><g fill="url(#g-metal)" stroke="#8c909b" stroke-width=".8"><rect x="184" y="32" width="42" height="30" rx="3"/><rect x="184" y="72" width="42" height="30" rx="3"/><rect x="184" y="112" width="42" height="30" rx="3"/><rect x="46" y="140" width="24" height="17" rx="4"/><rect x="82" y="142" width="20" height="15" rx="3"/><rect x="112" y="142" width="20" height="15" rx="3"/></g><g fill="#23262e"><rect x="218" y="38" width="8" height="18" rx="1"/><rect x="218" y="77" width="8" height="8" rx="1"/><rect x="218" y="89" width="8" height="8" rx="1"/><rect x="218" y="117" width="8" height="8" rx="1"/><rect x="218" y="129" width="8" height="8" rx="1"/></g>`,
+ tower:c=>`${sh(162,92)}<rect x="150" y="10" width="62" height="148" rx="9" fill="url(#g-dark)"/><rect x="158" y="20" width="46" height="112" rx="5" fill="#121317"/><g stroke="#3d404b" stroke-width="2" stroke-linecap="round">${Array.from({length:12},(_,i)=>`<path d="M165 ${29+i*8.400}h32"/>`).join('')}</g><circle cx="181" cy="145" r="4" fill="url(#h${c})"/><rect x="24" y="40" width="116" height="82" rx="6" fill="#0c0d11"/>${desk(28,44,108,74,c)}<path d="M72 122h20l3 28H69z" fill="url(#g-metal)"/><rect x="54" y="149" width="56" height="7" rx="3.500" fill="url(#g-metal)"/>`,
+ mini:c=>`${sh(160,90)}<rect x="66" y="12" width="108" height="78" rx="6" fill="#0c0d11"/>${desk(70,16,100,70,c)}<path d="M112 90h16v14h-16z" fill="#8f929d"/><rect x="50" y="102" width="140" height="54" rx="9" fill="#c5a466"/><rect x="58" y="110" width="124" height="38" rx="5" fill="#8d7240"/><g fill="#d9bd85">${Array.from({length:33},(_,i)=>`<circle cx="${68+(i%11)*10.400}" cy="${118+(i/11|0)*11}" r="3"/>`).join('')}</g>`,
+ console:c=>`${sh(162,84)}<path d="M96 12c22 6 40 6 58 0 5 46 5 98 0 144H96c-5-46-5-98 0-144z" fill="#15161b"/><path d="M96 10C84 8 80 14 80 22c5 44 5 84-2 128 0 6 4 8 10 8h14c-6-50-6-98-6-148z" fill="url(#g-white)"/><path d="M154 10c12-2 16 4 16 12-5 44-5 84 2 128 0 6-4 8-10 8h-14c6-50 6-98 6-148z" fill="url(#g-white)"/><path d="M106 24c3 40 3 82 0 122M144 24c-3 40-3 82 0 122" stroke="url(#s${c})" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,
+ box:c=>`${sh(160,96)}<rect x="26" y="14" width="124" height="88" rx="6" fill="#0c0d11"/>${desk(30,18,116,80,c)}<path d="M78 102h20v42H78z" fill="#8f929d"/><rect x="54" y="142" width="68" height="8" rx="4" fill="url(#g-metal)"/><rect x="164" y="50" width="44" height="106" rx="7" fill="url(#g-white)"/><rect x="172" y="62" width="6" height="66" rx="3" fill="url(#s0)"/><circle cx="196" cy="66" r="4" fill="#b9bfcb"/><circle cx="196" cy="142" r="4" fill="#b9bfcb"/>`,
+ handheld:c=>`${sh(142,112)}<path d="M30 40h180c14 0 24 10 24 26l-4 48c-1 14-10 22-22 22-8 0-12-6-20-6H52c-8 0-12 6-20 6-12 0-21-8-22-22L6 66c0-16 10-26 24-26z" fill="url(#g-dark)"/><rect x="58" y="47" width="124" height="80" rx="4" fill="#0c0d11"/>${desk(61,50,118,74,c)}<g fill="#0f1014" stroke="#5a5d68" stroke-width="1.500"><circle cx="34" cy="66" r="12"/><circle cx="206" cy="94" r="12"/></g><path d="M30 90h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#0f1014"/><g fill="#8a8e9a"><circle cx="206" cy="56" r="3.600"/><circle cx="198" cy="64" r="3.600"/><circle cx="214" cy="64" r="3.600"/><circle cx="206" cy="72" r="3.600"/></g>`,
+ phone:c=>`${sh(164,60)}<rect x="80" y="6" width="80" height="156" rx="15" fill="url(#g-metal)"/><rect x="82" y="8" width="76" height="152" rx="13" fill="#0c0d11"/>${desk(86,14,68,140,c)}`};
+const TINT={'Android tablets':0,'Raspberry Pi':1,'Arm PCs':2,'Apple devices':1,'Wii and Wii U':0,PlayStation:0,'Handheld PCs':2,'Other hardware':2};
+const art=p=>`<svg viewBox="0 0 240 174" aria-hidden="true">${(ART[p.art]||ART.tablet)(TINT[p.platform]||0)}</svg>`;
+const ring=(s,k)=>`<div class="ring ${k}" role="img" aria-label="Score ${Math.round(s)} of 100"><svg viewBox="0 0 60 60" fill="none" stroke-width="5"><circle class="t" cx="30" cy="30" r="26"/><circle class="v" cx="30" cy="30" r="26" stroke-linecap="round" stroke-dasharray="${(s*1.6336).toFixed(1)} 200" transform="rotate(-90 30 30)"/></svg><b>${Math.round(s)}</b></div>`;
+const day=d=>{if(!d)return 'No date given';const [y,m,n]=d.split('-').map(Number);return new Date(y,m-1,n).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const st={kind:'native',plat:'All',sort:'score',w:{},proof:true};
+let D;
+const save=()=>{try{localStorage.setItem('portwatch1',JSON.stringify(st))}catch(e){}};
+const score=p=>{
+ let got=0,max=0;
+ for(const f of D.features){const w=st.w[f.key];max+=w;got+=w*(f.key==='fps'?p.fps.points:HALF[p.f[f.key]])}
+ return max?got/max*100*(st.proof?PROOF[p.proof][0]:1):0;
+};
+const top1=p=>!p.fps.show?-1000:parseFloat(p.fps.show)-(p.fps.bench?500:0); // benchmarks sort below desktop figures
+const order={score:(a,b)=>b.s-a.s||top1(b)-top1(a),fps:(a,b)=>top1(b)-top1(a)||b.s-a.s,date:(a,b)=>(b.date||'').localeCompare(a.date||'')||b.s-a.s};
+const ranked=k=>D.ports.filter(p=>p.kind===k).map(p=>({...p,s:score(p)})).sort(order.score).map((p,i)=>({...p,r:i+1}));
+const link=g=>g.length?g.map(u=>`<a href="${url(u)}">${g.length>1?esc(u.split('/')[4])+' on GitHub':'GitHub'}</a>`).join(''):'<span class="priv"><svg viewBox="0 0 16 16"><rect x="2.500" y="7" width="11" height="7.500" rx="2"/><path d="M5 7V4.800a3 3 0 016 0V7"/></svg>Private build</span>';
+const feat=(f,p)=>{
+ const v=p.f[f.key];return `<li><i class="${v}" role="img" aria-label="${esc(f.label)} ${WORD[v]}" title="${esc(f.label)} ${WORD[v]}"><svg viewBox="0 0 24 24">${ICON[f.key]}</svg></i></li>`;
+};
+const fpsTile=p=>{const s=p.fps.show,c=!s?'u':p.fps.points===1?'y':'p',t=s?`${esc(s)} fps${p.fps.bench?' in a benchmark':''}`:'No measured fps';return `<li><i class="${c}" role="img" aria-label="${t}" title="${t}">${s?esc(s.split('–')[0])+(p.fps.bench?' test':' fps'):'No fps'}</i></li>`};
+const words=p=>[['Works','y'],['Partly','p'],['Doesn’t work','n'],['Not stated','u']].map(([t,v])=>{const l=D.features.filter(f=>p.f[f.key]===v).map(f=>f.label);return l.length?`<dt>${t}</dt><dd>${l.map(esc).join(', ')}</dd>`:''}).join('');
+const row=p=>`<li class="port card"><div class="top">${art(p)}<div><span class="no">No. ${p.r}</span><h3>${esc(p.name)}</h3><p>${esc(p.project)}<br>${esc(p.os)}</p></div>${ring(p.s,'sm')}</div>
+<ul class="feats">${fpsTile(p)}${D.features.filter(f=>f.key!=='fps').map(f=>feat(f,p)).join('')}</ul>
+<div class="foot">${link(p.github)}<span style="color:var(--soft)">${PROOF[p.proof][1]}</span></div>
+<details data-id="${esc(p.id)}"><summary>Details</summary><dl><dt>Frame rate</dt><dd>${esc(p.fps.what)}</dd>${words(p)}<dt>The project says</dt><dd>${esc(p.claim)}</dd><dt>Checked by others</dt><dd>${esc(p.confirmed)}</dd><dt>Limits</dt><dd>${esc(p.limits)}</dd><dt>As of</dt><dd>${day(p.date)}</dd></dl></details></li>`;
+let shown='';
+const draw=()=>{
+ const open=new Set([...document.querySelectorAll('#ports details[open]')].map(e=>e.dataset.id));
+ const show=ranked(st.kind).filter(p=>st.plat==='All'||p.platform===st.plat).sort(order[st.sort]);
+ $('ports').innerHTML=show.map(row).join('')||'<li class="port card" style="padding:26px">No port of this kind on this platform.</li>';
+ document.querySelectorAll('#ports details').forEach(e=>e.open=open.has(e.dataset.id));
+ $('k-native').setAttribute('aria-pressed',st.kind==='native');$('k-layer').setAttribute('aria-pressed',st.kind==='layer');
+ $('kindnote').textContent=st.kind==='native'?'Apple’s own kernel starts directly on the hardware, with no other system running underneath.':'macOS runs on top of another system, such as Linux, Android or iOS. These are ranked apart, because they aren’t comparable with bare metal.';
+ const nat=ranked('native'),a=nat[0];
+ $('finding').textContent=`${nat.length} bare metal ports, ranked by what works. ${a.proof==='seen'?'Someone outside the project has run the leader.':a.proof==='older'?'Someone outside the project has run only an older build of the leader.':'Nobody outside the project has confirmed the leader yet.'}`;
+ if(shown!==a.id){shown=a.id;$('stage').innerHTML=art(a)}
+ $('lead').innerHTML=`${ring(a.s,'big')}<div><p>In the lead</p><h2>${esc(a.name)}</h2><p>${esc(a.project)}, ${esc(a.os)}</p></div>`;
+ for(const f of D.features)$('o-'+f.key).textContent=st.w[f.key];
+ save();
+};
+const start=d=>{
+ D=d;
+ for(const f of D.features)st.w[f.key]=f.weight;
+ try{const o=JSON.parse(localStorage.getItem('portwatch1')||'{}');
+  if(['native','layer'].includes(o.kind))st.kind=o.kind;
+  if(D.platforms.includes(o.plat))st.plat=o.plat;
+  if(order[o.sort])st.sort=o.sort;
+  if(o.proof===false)st.proof=false;
+  for(const f of D.features)if(o.w&&o.w[f.key]>=0&&o.w[f.key]<=40)st.w[f.key]=+o.w[f.key];
+ }catch(e){}
+ $('plat').innerHTML=['All',...D.platforms].map(p=>`<option value="${esc(p)}">${p==='All'?'All platforms':esc(p)}</option>`).join('');
+ $('weights').innerHTML=D.features.map(f=>`<label class="w" for="w-${f.key}"><div><div><b>${esc(f.label)}</b> <span>${esc(f.about)}</span></div><output id="o-${f.key}"></output></div><input type="range" id="w-${f.key}" min="0" max="40" step="5" value="${st.w[f.key]}"></label>`).join('');
+ $('watch').innerHTML=D.watch.map(x=>`<li class="card"><h3>${esc(x.name)}</h3><p>${esc(x.what)}</p>${link(x.github)}</li>`).join('');
+ $('fps').innerHTML=D.ports.filter(p=>p.fps.show&&!p.fps.bench).sort((a,b)=>top1(b)-top1(a)).map(p=>`<div class="fr"><div><b>${esc(p.name)}</b><span>${esc(p.project)}${p.kind==='layer'?', through a layer':''}</span></div><div class="track"><div class="fill" style="width:${Math.min(100,parseFloat(p.fps.show)/60*100).toFixed(1)}%"></div></div><div class="num">${esc(p.fps.show)}</div></div>`).join('');
+ $('asof').textContent=`Projects read ${day(D.checked)}. Some may have moved on since.`;
+ $('plat').value=st.plat;$('sort').value=st.sort;$('useproof').checked=st.proof;
+ $('plat').onchange=e=>{st.plat=e.target.value;draw()};
+ $('sort').onchange=e=>{st.sort=e.target.value;draw()};
+ $('useproof').onchange=e=>{st.proof=e.target.checked;draw()};
+ $('k-native').onclick=()=>{st.kind='native';draw()};$('k-layer').onclick=()=>{st.kind='layer';draw()};
+ for(const f of D.features)$('w-'+f.key).oninput=e=>{st.w[f.key]=+e.target.value;draw()};
+ $('reset').onclick=()=>{for(const f of D.features){st.w[f.key]=f.weight;$('w-'+f.key).value=f.weight}st.proof=true;$('useproof').checked=true;draw()};
+ draw();
+};
+fetch('ports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$('ports').innerHTML='<li class="port card">The list didn’t load. Reload the page to try again.</li>'});
+}
+</script></body></html>

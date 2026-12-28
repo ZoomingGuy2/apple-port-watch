@@ -1,0 +1,702 @@
+{
+ "checked": "2026-12-28",
+ "features": [
+  {
+   "key": "desktop",
+   "label": "Desktop",
+   "weight": 25,
+   "about": "Boots to a desktop you can use"
+  },
+  {
+   "key": "gpu",
+   "label": "Graphics",
+   "weight": 20,
+   "about": "The graphics chip draws it, through Metal"
+  },
+  {
+   "key": "fps",
+   "label": "FPS",
+   "weight": 20,
+   "about": "Measured frame rate, not the screen’s refresh rate"
+  },
+  {
+   "key": "net",
+   "label": "Network",
+   "weight": 10,
+   "about": "Wi-Fi counts in full, wired only counts half"
+  },
+  {
+   "key": "sound",
+   "label": "Sound",
+   "weight": 10,
+   "about": "Speakers or HDMI sound"
+  },
+  {
+   "key": "input",
+   "label": "Input",
+   "weight": 5,
+   "about": "Touch, keyboard, mouse or trackpad"
+  },
+  {
+   "key": "bt",
+   "label": "Bluetooth",
+   "weight": 5,
+   "about": "Pairs with accessories"
+  },
+  {
+   "key": "sleep",
+   "label": "Sleep",
+   "weight": 5,
+   "about": "Sleeps and wakes"
+  }
+ ],
+ "platforms": [
+  "Android tablets",
+  "Raspberry Pi",
+  "Arm PCs",
+  "Apple devices",
+  "Wii and Wii U",
+  "PlayStation",
+  "Handheld PCs",
+  "Other hardware"
+ ],
+ "ports": [
+  {
+   "id": "sheng",
+   "name": "Xiaomi Pad 6S Pro",
+   "project": "UniXNU",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-22",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "y"
+   },
+   "fps": {
+    "show": "119",
+    "points": 0.5,
+    "bench": true,
+    "what": "119.4 to 119.6 in the project’s own display benchmark, at full resolution on a 120 Hz screen. There is no desktop measurement, so it earns half."
+   },
+   "claim": "Version 1.0.0 lists eight speakers, Wi-Fi, AirDrop, Bluetooth, touch, the keyboard cover, hardware video decoding and an external display.",
+   "confirmed": "No outside test found. Coverage repeats the release notes.",
+   "limits": "You build it yourself. There is no ready-made image.",
+   "github": [
+    "https://github.com/UniXNU/UniXNU-sheng"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "pectin",
+   "name": "Raspberry Pi 5",
+   "project": "Pectin",
+   "platform": "Raspberry Pi",
+   "kind": "native",
+   "os": "macOS 27.2.1",
+   "date": "2026-12-24",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "p",
+    "input": "y",
+    "bt": "p",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "60",
+    "points": 1,
+    "what": "59.6 while dragging a Finder window at 1080p, with a 116 peak in a small window. An earlier build, from Dec 16, managed about 18 while dragging."
+   },
+   "claim": "Two HDMI screens, Safari, Wi-Fi and Ethernet work. It also runs on the Compute Module 5 and the Pi 500+.",
+   "confirmed": "No outside frame rate or feature test found.",
+   "limits": "HDMI sound can be missing after startup, Bluetooth can take several tries, and new shaders cause pauses.",
+   "github": [
+    "https://github.com/Cosmo/pectin"
+   ],
+   "art": "board"
+  },
+  {
+   "id": "malum",
+   "name": "Raspberry Pi 5",
+   "project": "Project Malum",
+   "platform": "Raspberry Pi",
+   "kind": "native",
+   "os": "macOS 27.2.1",
+   "date": "2026-12-24",
+   "proof": "older",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "p",
+    "input": "y",
+    "bt": "p",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": "28–30",
+    "points": 0.5,
+    "what": "28 to 30 while dragging windows and up to 120 at best, by the project’s own count for version 0.3.0. On Dec 15 Jeff Geerling saw 1 to 2 on his own Pi, using an earlier build. The often quoted 116 is a 3D demo at 1080p."
+   },
+   "claim": "Xcode, Safari with WebGL, Wi-Fi and Rosetta 2 run in version 0.3.0.",
+   "confirmed": "Jeff Geerling booted an older build on his own Pi 5, with graphics acceleration but only 1 to 2 fps. We found nobody outside the project who has checked version 0.3.0.",
+   "limits": "The desktop can freeze for up to 2.5 seconds. HDMI sound is off by default.",
+   "github": [
+    "https://github.com/Cam396/ProjectMalum"
+   ],
+   "art": "board"
+  },
+  {
+   "id": "oppomini",
+   "name": "Oppo Pad Mini",
+   "project": "GuangYiDing",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-23",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. The screen can be set to 144 Hz, which says nothing about how many frames macOS draws."
+   },
+   "claim": "AirDrop, both cameras, the stylus, stereo speakers and an external display work in version 0.5.2.",
+   "confirmed": "On Dec 22, a second owner reported Wi-Fi, AirDrop and an external display working. The external display arrived in version 0.5.0 a day earlier, so the build was recent. Nobody else has checked the rest.",
+   "limits": "Deep sleep is unfinished and crashes are possible. Only the 12 GB model has been checked.",
+   "github": [
+    "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "ipad",
+   "name": "iPad Pro 11-inch (2020)",
+   "project": "macOS on iPad",
+   "platform": "Apple devices",
+   "kind": "native",
+   "os": "macOS 27.3.1",
+   "date": "2026-12-26",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "y"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. The article mentions 120 Hz support only."
+   },
+   "claim": "Touch, Apple Pencil, speakers, cameras, Wi-Fi, sleep and external displays work.",
+   "confirmed": "No outside test found.",
+   "limits": "Every start needs a Mac and a small USB board. An older copy of the project page still called the drivers ongoing work.",
+   "github": [
+    "https://github.com/nfzerox/macOSOniPad"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "oneplus",
+   "name": "OnePlus Pad 2 Pro / Pad 3",
+   "project": "yzddmr6",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3 beta",
+   "date": "2026-12-13",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. The developer gives the 120 Hz refresh rate only."
+   },
+   "claim": "All eight cores, six speakers, the stylus and the keyboard cover work in version 0.9.1.",
+   "confirmed": "No outside test found. The claim that it runs between an M2 and an M3 has no benchmark behind it.",
+   "limits": "No external display. Some USB devices can reset the tablet, and graphics occasionally freeze.",
+   "github": [
+    "https://github.com/yzddmr6/onepluspad-2pro-macos"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "astra",
+   "name": "System76 Thelio Astra",
+   "project": "macos-on-ampere",
+   "platform": "Arm PCs",
+   "kind": "native",
+   "os": "macOS 27.2.1",
+   "date": "2026-12-24",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "p",
+    "sound": "u",
+    "input": "y",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "60",
+    "points": 1,
+    "what": "60 drawing the desktop with an RX 6700 XT and 57 with an RX 460, by Jeff Geerling’s own count."
+   },
+   "claim": "126 of 128 cores run, with AMD graphics cards through a new Metal driver called Windfall.",
+   "confirmed": "Jeff Geerling built and measured it himself. No second machine found.",
+   "limits": "Wired network only. Messages, Apple Music and Apple TV don’t run, and long sessions are untested.",
+   "github": [
+    "https://github.com/geerlingguy/macos-on-ampere"
+   ],
+   "art": "tower"
+  },
+  {
+   "id": "a16",
+   "name": "Asus Zenbook A16",
+   "project": "Snapintosh",
+   "platform": "Arm PCs",
+   "kind": "native",
+   "os": "macOS 27",
+   "date": "2026-12-08",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "p",
+    "sound": "n",
+    "input": "y",
+    "bt": "n",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "No figure given. TechSpot says it can’t hold a steady 60."
+   },
+   "claim": "Boots from the internal drive with a working keyboard and trackpad.",
+   "confirmed": "No outside test found.",
+   "limits": "Needs a second Mac plugged in at every start, and Wi-Fi only works through that Mac.",
+   "github": [
+    "https://github.com/Snapintosh/Snapintosh"
+   ],
+   "art": "laptop"
+  },
+  {
+   "id": "yoga",
+   "name": "Lenovo Yoga Slim 7x",
+   "project": "Sinister",
+   "platform": "Arm PCs",
+   "kind": "native",
+   "os": "macOS 27.2.1",
+   "date": "2026-12-10",
+   "proof": "claim",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "n",
+    "input": "y",
+    "bt": "y",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "All 12 cores, graphics, Wi-Fi 7, Bluetooth and touch work, according to one post on X.",
+   "confirmed": "Unproven. The developer hasn’t said how it boots. A separate public project for the same laptop records unfinished graphics.",
+   "limits": "No sound and no sleep.",
+   "github": [],
+   "art": "laptop"
+  },
+  {
+   "id": "pad8",
+   "name": "Xiaomi Pad 8 Pro",
+   "project": "Leo Zhang",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27",
+   "date": "2026-11-11",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "p",
+    "net": "n",
+    "sound": "n",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Starts by itself from an installed copy, with touch and keyboard input.",
+   "confirmed": "No outside test found.",
+   "limits": "This is the state on Nov 11, the newest copy we could read. Wi-Fi, sound and Bluetooth were written but untested, so this entry may be out of date.",
+   "github": [
+    "https://github.com/lenzhang/UniXNU-xiaomipad8pro"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "wiiu",
+   "name": "Wii U",
+   "project": "Wiintosh",
+   "platform": "Wii and Wii U",
+   "kind": "native",
+   "os": "Mac OS X 10.0 to 10.4",
+   "date": "2026-10-16",
+   "proof": "older",
+   "f": {
+    "desktop": "y",
+    "gpu": "n",
+    "net": "n",
+    "sound": "p",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. A MakeUseOf writer called it a stuttery lagfest."
+   },
+   "claim": "Sound plays through the TV and the GamePad, and USB keyboards work.",
+   "confirmed": "In June, a MakeUseOf writer installed 10.3 on their own console and reached the desktop. 10.4, which the project now lists as supported, didn’t work for them, and they hadn’t tried sound.",
+   "limits": "No Wi-Fi and no graphics acceleration.",
+   "github": [
+    "https://github.com/Wiintosh/Wiintosh"
+   ],
+   "art": "box"
+  },
+  {
+   "id": "wii",
+   "name": "Wii",
+   "project": "wiiMac and Wiintosh",
+   "platform": "Wii and Wii U",
+   "kind": "native",
+   "os": "Mac OS X 10.0 to 10.2",
+   "date": "2026-10-16",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "n",
+    "net": "n",
+    "sound": "p",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. The 60 in the author’s post is how often the picture is converted for the TV."
+   },
+   "claim": "Bryan Keller got 10.0 to the desktop in April. Wiintosh later added 10.1, 10.2 and sound.",
+   "confirmed": "Two separate projects both report it. No outside test found.",
+   "limits": "No Wi-Fi and no graphics acceleration.",
+   "github": [
+    "https://github.com/bryankeller/wiiMac",
+    "https://github.com/Wiintosh/Wiintosh"
+   ],
+   "art": "box"
+  },
+  {
+   "id": "ps5",
+   "name": "PlayStation 5",
+   "project": "ps5-hackintosh",
+   "platform": "PlayStation",
+   "kind": "native",
+   "os": "macOS 12.7.6",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "n",
+    "net": "p",
+    "sound": "n",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "A stable desktop on all 16 threads, from a USB drive, with wired network.",
+   "confirmed": "No outside test found. It has only run on one launch-model console.",
+   "limits": "No graphics acceleration. The start-up drive sometimes disappears.",
+   "github": [
+    "https://github.com/rodri0x/ps5-hackintosh"
+   ],
+   "art": "console"
+  },
+  {
+   "id": "rk3588",
+   "name": "Orange Pi 5 Plus",
+   "project": "QiuChenly",
+   "platform": "Other hardware",
+   "kind": "native",
+   "os": "macOS 27.2 beta",
+   "date": "2026-10-28",
+   "proof": "claim",
+   "f": {
+    "desktop": "p",
+    "gpu": "p",
+    "net": "p",
+    "sound": "u",
+    "input": "u",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Wired network, the NVMe drive and an early graphics driver work.",
+   "confirmed": "The video shows only the language screen of Setup Assistant, so a working desktop is unproven. The code isn’t public.",
+   "limits": "No Wi-Fi driver and no full graphics acceleration.",
+   "github": [],
+   "art": "board"
+  },
+  {
+   "id": "ally",
+   "name": "Asus ROG Ally (2023)",
+   "project": "Dipan Saha",
+   "platform": "Handheld PCs",
+   "kind": "native",
+   "os": "macOS 13",
+   "date": "2025-07-09",
+   "proof": "claim",
+   "f": {
+    "desktop": "y",
+    "gpu": "n",
+    "net": "n",
+    "sound": "n",
+    "input": "p",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "The touchscreen, battery readout and Apple’s own apps work.",
+   "confirmed": "Only the author’s own write-up.",
+   "limits": "Keyboard and mouse lag badly. The graphics chip has no macOS driver.",
+   "github": [],
+   "art": "handheld"
+  },
+  {
+   "id": "deck",
+   "name": "Steam Deck",
+   "project": "Deckintosh",
+   "platform": "Handheld PCs",
+   "kind": "native",
+   "os": "macOS 15",
+   "date": "2024-10-05",
+   "proof": "claim",
+   "f": {
+    "desktop": "y",
+    "gpu": "n",
+    "net": "u",
+    "sound": "u",
+    "input": "u",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Boots fully into macOS.",
+   "confirmed": "Only the modder’s own posts, as reported by the press.",
+   "limits": "No graphics acceleration, and no newer update found since 2024.",
+   "github": [],
+   "art": "handheld"
+  },
+  {
+   "id": "pilinux",
+   "name": "Raspberry Pi 5",
+   "project": "MacOS-on-Raspberry-Pi",
+   "platform": "Raspberry Pi",
+   "kind": "layer",
+   "os": "macOS 27.2.1",
+   "date": "2026-12-17",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "p",
+    "net": "u",
+    "sound": "u",
+    "input": "y",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "20–28",
+    "points": 0.25,
+    "what": "20 to 28 on the desktop with the Pi overclocked to 2.8 GHz, by the project’s own count."
+   },
+   "claim": "Finder, Dock and Terminal run on top of Linux. Some apps use the Pi’s graphics chip.",
+   "confirmed": "No outside test found.",
+   "limits": "Apple’s kernel doesn’t run. The processor draws most of the desktop.",
+   "github": [
+    "https://github.com/yrlmz14/MacOS-on-Raspberry-Pi"
+   ],
+   "art": "board"
+  },
+  {
+   "id": "idroid",
+   "name": "Oppo Pad 5",
+   "project": "iDroid",
+   "platform": "Android tablets",
+   "kind": "layer",
+   "os": "macOS 27.2.1",
+   "date": "2026-12-14",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "p",
+    "net": "p",
+    "sound": "u",
+    "input": "u",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. Safari scored 16.4 in Speedometer 3.1, against 23.6 for Chrome on Android on the same tablet."
+   },
+   "claim": "macOS runs inside an ordinary Android app, with no unlocking.",
+   "confirmed": "Notebookcheck ran version 0.6, the one listed here. Finder, System Settings and Safari opened.",
+   "limits": "Anything that moves breaks up on screen. Downloads, video and the App Store don’t work.",
+   "github": [
+    "https://github.com/tiann/iDroid"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "xnulinux",
+   "name": "Nvidia DGX Spark",
+   "project": "XNULinux",
+   "platform": "Arm PCs",
+   "kind": "layer",
+   "os": "macOS 27.2.1",
+   "date": "2026-11-24",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "n",
+    "net": "u",
+    "sound": "u",
+    "input": "u",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Apple’s kernel runs as a module inside Linux. Safari, Notes and Spotlight open.",
+   "confirmed": "No outside test found.",
+   "limits": "The processor draws everything, because the Nvidia chip isn’t supported.",
+   "github": [
+    "https://github.com/AFK-surf/xnulinux"
+   ],
+   "art": "mini"
+  },
+  {
+   "id": "iphone",
+   "name": "iPhone XS Max",
+   "project": "Duy Tran",
+   "platform": "Apple devices",
+   "kind": "layer",
+   "os": "macOS 13.4",
+   "date": "2025-08-15",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "u",
+    "net": "u",
+    "sound": "u",
+    "input": "p",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "The Dock and Xcode run on a jailbroken iPhone, on top of iOS 16.5.",
+   "confirmed": "No outside test found.",
+   "limits": "Keyboard and mouse work only over a remote screen connection.",
+   "github": [
+    "https://github.com/khanhduytran0/MacWSBootingGuide"
+   ],
+   "art": "phone"
+  }
+ ],
+ "watch": [
+  {
+   "name": "Dell Latitude 7455",
+   "what": "macOS 27.3 work has started, with no result published yet.",
+   "github": [
+    "https://github.com/haol666/UniXNU-latitude-7455"
+   ]
+  },
+  {
+   "name": "Orange Pi 5",
+   "what": "A port based on Pectin that its own page says doesn’t boot yet.",
+   "github": [
+    "https://github.com/lume-cyber/MacOSOrange"
+   ]
+  },
+  {
+   "name": "Any x86 PC (Stela)",
+   "what": "Translated the Arm version of macOS 27 for ordinary PCs. Its author withdrew it on Nov 22.",
+   "github": [
+    "https://github.com/tylertms/Stela"
+   ]
+  }
+ ]
+}

@@ -29,7 +29,7 @@ Edit `ports.json` and open a pull request. The easiest start is to copy an exist
 | `github` | A list of the project's GitHub links. Leave it empty and the site says "Private build" |
 | `art` | The drawing: `tablet`, `laptop`, `board`, `tower`, `mini`, `console`, `box`, `handheld`, `hybrid` (a console with a controller on each side) or `phone` |
 
-For fps `points`, use 1 for 55 or more on the desktop, or while swiping or scrolling in iOS, 0.5 for 25 to 54, 0.25 for less, and 0 if nobody measured it. A benchmark counts the same as a desktop figure, but keep `bench` so the page labels it. A figure that doesn't say what was measured gets at most 0.5. A display's refresh rate isn't an fps figure.
+For fps `points`, use 1 for 55 or more, 0.5 for 25 to 54, 0.25 for less, and 0 if nobody measured it. Every figure counts the same, whatever it measured. Keep `bench` and `vague` so the page labels them. A display's refresh rate isn't an fps figure.
 
 Please don't link to macOS or iOS downloads or other Apple files.
 

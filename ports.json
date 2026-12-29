@@ -104,7 +104,7 @@
      "key": "fps",
      "label": "FPS",
      "weight": 20,
-     "about": "Measured while swiping or scrolling, not the screen’s refresh rate"
+     "about": "Measured frame rate, not the screen’s refresh rate"
     },
     {
      "key": "net",
@@ -916,8 +916,8 @@
    },
    "fps": {
     "show": "60",
-    "points": 0.5,
-    "what": "The project says the interface draws at 60. It doesn’t say what it measured, so the figure earns half.",
+    "points": 1,
+    "what": "The project says the interface draws at 60. It doesn’t say what it measured.",
     "vague": true
    },
    "claim": "Wi-Fi, Bluetooth, sound, Joy-Con controllers, sleep, Safari and the App Store work. iPadOS 17 runs too.",
@@ -983,8 +983,8 @@
    },
    "fps": {
     "show": "120",
-    "points": 0.5,
-    "what": "The project says it hits 120. It doesn’t say what it measured, and 120 is also the screen’s refresh rate, so the figure earns half.",
+    "points": 1,
+    "what": "The project says it hits 120. It doesn’t say what it measured, and 120 is also the screen’s refresh rate.",
     "vague": true
    },
    "claim": "Calls, texts, mobile data, Wi-Fi, Bluetooth, cameras, sound and the passcode work.",

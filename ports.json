@@ -199,9 +199,9 @@
    },
    "fps": {
     "show": "119",
-    "points": 0.5,
+    "points": 1,
     "bench": true,
-    "what": "119.4 to 119.6 in the project’s own display benchmark, at full resolution on a 120 Hz screen. There is no desktop measurement, so it earns half."
+    "what": "119.4 to 119.6 in a benchmark, not in everyday use. One of the project’s developers reported it on Dec 4, for a 3K window blurred over and over on the 120 Hz screen. The same report gives 50 for Chrome."
    },
    "claim": "Version 1.1.0 adds Touch ID. Version 1.0.0 lists eight speakers, Wi-Fi, AirDrop, Bluetooth, touch, the keyboard cover, hardware video decoding and an external display.",
    "confirmed": "No outside test found. Coverage repeats the release notes.",

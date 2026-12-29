@@ -200,7 +200,7 @@ const st={sys:'macos',proof:true,macos:fresh(),ios:fresh()};
 let D;
 const me=()=>st[st.sys],S=()=>D.systems[st.sys];
 const TEXT={
- macos:{layer:'macOS runs on top of another system, such as Linux, Android or iOS. These are ranked apart, because they aren’t comparable with bare metal.',fpsh:'Measured on the desktop.',fpsp:'Frames per second, counted while macOS draws its own desktop. No other port here has published a desktop figure.',rule:'For fps, 55 or more on the desktop earns everything, 25 to 54 earns half, and anything lower earns a quarter. A figure for dragging a window counts ahead of a peak. A benchmark with no desktop figure earns at most half.',watch:'Not there yet, or gone.',full:60},
+ macos:{layer:'macOS runs on top of another system, such as Linux, Android or iOS. These are ranked apart, because they aren’t comparable with bare metal.',fpsh:'Measured on the desktop.',fpsp:'Frames per second, counted while macOS draws its own desktop. Benchmarks aren’t in this chart.',rule:'For fps, 55 or more earns everything, 25 to 54 earns half, and anything lower earns a quarter. A figure for dragging a window counts ahead of a peak. A benchmark counts the same as a desktop figure, and its tile says “test”.',watch:'Not there yet, or gone.',full:60},
  ios:{layer:'iOS runs on top of Android, using Android’s own kernel and drivers. These are ranked apart, because they aren’t comparable with bare metal.',fpsh:'Measured in motion.',fpsp:'Frames per second while swiping, scrolling or using iOS. No other port here has published a figure and said what it measured.',rule:'For fps, 55 or more while swiping or scrolling earns everything, 25 to 54 earns half, and anything lower earns a quarter. An average counts ahead of a peak. A figure that doesn’t say what was measured earns at most half. Calls and data count only on phones, so every score is a share of what that device could earn.',watch:'Not ranked yet.',full:120}};
 const save=()=>{try{localStorage.setItem('portwatch2',JSON.stringify(st))}catch(e){}};
 const score=p=>{
@@ -208,7 +208,7 @@ const score=p=>{
  for(const f of S().features){if(p.f[f.key]==='x')continue;const w=me().w[f.key];max+=w;got+=w*(f.key==='fps'?p.fps.points:HALF[p.f[f.key]])}
  return max?got/max*100*(st.proof?PROOF[p.proof][0]:1):0;
 };
-const top1=p=>!p.fps.show?-1000:parseFloat(p.fps.show)-(p.fps.bench||p.fps.vague?500:0); // benchmarks and unexplained figures sort below measured ones
+const top1=p=>!p.fps.show?-1000:parseFloat(p.fps.show)-(p.fps.vague?500:0); // unexplained figures sort below measured ones
 const order={score:(a,b)=>b.s-a.s||top1(b)-top1(a),fps:(a,b)=>top1(b)-top1(a)||b.s-a.s,date:(a,b)=>(b.date||'').localeCompare(a.date||'')||b.s-a.s};
 const ranked=k=>D.ports.filter(p=>p.system===st.sys&&p.kind===k).map(p=>({...p,s:score(p)})).sort(order.score).map((p,i)=>({...p,r:i+1}));
 const link=g=>g.length?g.map(u=>`<a href="${url(u)}">${g.length>1?esc(u.split('/')[4])+' on GitHub':'GitHub'}</a>`).join(''):'<span class="priv"><svg viewBox="0 0 16 16"><rect x="2.500" y="7" width="11" height="7.500" rx="2"/><path d="M5 7V4.800a3 3 0 016 0V7"/></svg>Private build</span>';

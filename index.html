@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f3f3f6;--card:#fff;--ink:#17171b;--soft:#62626b;--hair:#e3e3e9;--well:#eeeef2;--blue:#0862cf;--on:#17171b;--onink:#fff;--half:#d3e3f8;--halfink:#0b4a99;--shade:0 1px 2px #1a1a2e0a,0 12px 32px #1a1a2e0d;--glow:#dfe9f7}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0b0e;--card:#19191e;--ink:#f4f4f7;--soft:#a3a3ae;--hair:#2c2c34;--well:#26262d;--blue:#6db0ff;--on:#f4f4f7;--onink:#17171b;--half:#1f3a5c;--halfink:#a9d0ff;--shade:none;--glow:#14253c}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0e;--card:#19191e;--ink:#f4f4f7;--soft:#a3a3ae;--hair:#2c2c34;--well:#26262d;--blue:#6db0ff;--on:#f4f4f7;--onink:#17171b;--half:#1f3a5c;--halfink:#a9d0ff;--shade:none;--glow:#14253c}
+:root{color-scheme:light;--bg:#f3f3f6;--card:#fff;--ink:#17171b;--soft:#62626b;--hair:#e3e3e9;--well:#eeeef2;--off:#8b8b95;--blue:#0862cf;--on:#17171b;--onink:#fff;--half:#d3e3f8;--halfink:#0b4a99;--shade:0 1px 2px #1a1a2e0a,0 12px 32px #1a1a2e0d;--glow:#dfe9f7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0b0e;--card:#19191e;--ink:#f4f4f7;--soft:#a3a3ae;--hair:#2c2c34;--well:#26262d;--off:#6c6c78;--blue:#6db0ff;--on:#f4f4f7;--onink:#17171b;--half:#1f3a5c;--halfink:#a9d0ff;--shade:none;--glow:#14253c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0e;--card:#19191e;--ink:#f4f4f7;--soft:#a3a3ae;--hair:#2c2c34;--well:#26262d;--off:#6c6c78;--blue:#6db0ff;--on:#f4f4f7;--onink:#17171b;--half:#1f3a5c;--halfink:#a9d0ff;--shade:none;--glow:#14253c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{padding-inline:max(16px,calc((100vw - 1120px)/2))}
@@ -86,14 +86,16 @@ section.low{padding-top:clamp(64px,9vw,112px)}
 .mult{margin-top:20px}.mult li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--hair)}.mult b{font-weight:700;white-space:nowrap}
 .w{display:block;padding:9px 0}.w>div{display:flex;justify-content:space-between;gap:14px;font-size:15px}.w b{font-weight:600}.w span{color:var(--soft)}.w output{font-weight:700}
 input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--blue)}
-.check{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:52px;font-weight:600;border-top:1px solid var(--hair)}
-.check input{width:24px;height:24px;accent-color:var(--blue);flex:none}
+.check{white-space:nowrap;display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:48px;font-weight:600;font-size:15px;cursor:pointer}
+.check input{appearance:none;flex:none;width:50px;height:30px;margin:0;border-radius:15px;background:var(--off);cursor:pointer;position:relative;transition:background .2s}
+.check input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0000004d;transition:transform .2s}
+.check input:checked{background:var(--blue)}.check input:checked::after{transform:translateX(20px)}
 .btn{border:0;background:var(--well);color:var(--blue);font:600 16px Inter,Roboto,Arial,sans-serif;border-radius:24px;min-height:46px;padding:0 24px;cursor:pointer;margin-top:8px}
 .watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}.watch li{padding:24px 24px 12px}.watch p{color:var(--soft);margin-top:6px;font-size:15px}
 footer{color:var(--soft);font-size:14px;padding-block:56px 48px}footer p{max-width:52em}
 @media(max-width:860px){
  #ports,.how,.watch{grid-template-columns:minmax(0,1fr)}
- .bar{align-items:stretch;flex-direction:column}.picks label{flex:1}
+ .bar{align-items:stretch;flex-direction:column}.picks label{flex:1}.check{padding:0 4px 0 2px}
 }
 @media(max-width:560px){
  .port{padding:18px 16px 4px}.card{border-radius:22px}
@@ -132,6 +134,7 @@ footer{color:var(--soft);font-size:14px;padding-block:56px 48px}footer p{max-wid
  <div class="bar">
   <div class="seg" role="group" aria-label="Kind of port"><button id="k-native" aria-pressed="true">Bare metal</button><button id="k-layer" aria-pressed="false">Through a layer</button></div>
   <div class="picks"><label for="plat"><span class="vh">Platform</span><select id="plat"></select></label><label for="sort"><span class="vh">Sort by</span><select id="sort"><option value="score">Best overall</option><option value="fps">Highest fps</option><option value="date">Newest</option></select></label></div>
+  <label class="check" for="useproof">Mark down unproven claims<input type="checkbox" role="switch" id="useproof" checked></label>
  </div>
  <p class="note" id="kindnote"></p>
  <ul class="key" aria-label="Key"><li><i class="y"></i>Works</li><li><i class="p"></i>Partly</li><li><i class="n"></i>Doesn’t work</li><li><i class="u"></i>Not stated</li></ul>
@@ -142,9 +145,8 @@ footer{color:var(--soft);font-size:14px;padding-block:56px 48px}footer p{max-wid
    <div class="card">
     <p>Working earns a feature’s full points and partly working earns half. No, or not stated, earns nothing.</p>
     <p id="fpsrule"></p>
-    <p>The total is then multiplied by how well it’s proven. A test of an older build doesn’t prove what a newer one claims.</p>
+    <p>The total is then multiplied by how well it’s proven. To leave this out, turn off “Mark down unproven claims” above the list. A test of an older build doesn’t prove what a newer one claims.</p>
     <ul class="mult"><li>Someone outside the project ran this version, or one just like it<b>× 1</b></li><li>An outsider ran only an older build<b>× 0.9</b></li><li>The project’s own claim, with public code<b>× 0.9</b></li><li>One person’s word<b>× 0.7</b></li></ul>
-    <label class="check" for="useproof">Count how well it’s proven<input type="checkbox" id="useproof" checked></label>
    </div>
    <div class="card"><div id="weights"></div><button class="btn" id="reset">Reset the points</button></div>
   </div>

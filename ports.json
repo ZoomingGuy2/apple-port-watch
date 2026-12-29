@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "systems": {
   "macos": {
    "features": [
@@ -82,6 +82,34 @@
      "what": "Translated the Arm version of macOS 27 for ordinary PCs. Its author withdrew it on Nov 22.",
      "github": [
       "https://github.com/tylertms/Stela"
+     ]
+    },
+    {
+     "name": "Nvidia Jetson AGX Orin",
+     "what": "Says macOS 27.3 runs with graphics, but lists nothing part by part.",
+     "github": [
+      "https://github.com/xxnuo/macOS-jetson"
+     ]
+    },
+    {
+     "name": "Xiaomi Pad 7 Pro",
+     "what": "Its notes are mostly copied from the Xiaomi Pad 7 port, so we can’t tell what works.",
+     "github": [
+      "https://github.com/SuRanHF/UniXNU-muyu"
+     ]
+    },
+    {
+     "name": "Orange Pi 4 Pro",
+     "what": "Apple’s kernel starts, but there’s no desktop yet.",
+     "github": [
+      "https://github.com/mywpu/UniXNU-orangepi4pro"
+     ]
+    },
+    {
+     "name": "Lenovo Legion Y700 Gen 5",
+     "what": "Only hardware readings so far.",
+     "github": [
+      "https://github.com/minghangfeng-maker/y700g5-macos"
      ]
     }
    ]
@@ -173,6 +201,48 @@
      "github": [
       "https://github.com/zzweiqing/UniXNU-nabu"
      ]
+    },
+    {
+     "name": "Xiaomi 14",
+     "what": "Shows the Home Screen with touch and some graphics. No Wi-Fi or sound yet.",
+     "github": [
+      "https://github.com/lonzzi/UniXNU-houji"
+     ]
+    },
+    {
+     "name": "Surface Duo 2",
+     "what": "Both screens and Metal work. Wi-Fi hasn’t been tried on a real router, and there’s no sound.",
+     "github": [
+      "https://github.com/none24smu/UniXNU-zeta"
+     ]
+    },
+    {
+     "name": "POCO X3 Pro",
+     "what": "Claims a lot, but its own status table contradicts itself.",
+     "github": [
+      "https://github.com/nomorecoolnicknames/hackios-xnu-kernel-vayu"
+     ]
+    },
+    {
+     "name": "Xiaomi 13",
+     "what": "Its notes say the status isn’t checked on a real phone.",
+     "github": [
+      "https://github.com/UniXNU/UniXNU-fuxi"
+     ]
+    },
+    {
+     "name": "Redmi Note 12 Turbo",
+     "what": "An early port with little written down yet.",
+     "github": [
+      "https://github.com/UniXNU/UniXNU-marble"
+     ]
+    },
+    {
+     "name": "Redmi Note 10 Pro",
+     "what": "The processor draws everything at 20 to 30 fps, with no Wi-Fi.",
+     "github": [
+      "https://github.com/dipa-studio/ios-sweet"
+     ]
     }
    ]
   }
@@ -186,8 +256,8 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-28",
-   "proof": "code",
+   "date": "2026-12-29",
+   "proof": "seen",
    "f": {
     "desktop": "y",
     "gpu": "y",
@@ -204,8 +274,8 @@
     "what": "119.4 to 119.6 in a benchmark, not in everyday use. One of the project’s developers reported it on Dec 4, for a 3K window blurred over and over on the 120 Hz screen. The same report gives 50 for Chrome."
    },
    "claim": "Version 1.1.0 adds Touch ID. Version 1.0.0 lists eight speakers, Wi-Fi, AirDrop, Bluetooth, touch, the keyboard cover, hardware video decoding and an external display.",
-   "confirmed": "No outside test found. Coverage repeats the release notes.",
-   "limits": "You build it yourself. There is no ready-made image.",
+   "confirmed": "In late December, several owners reported versions 1.0.0 to 1.1.0 running on their own tablets, one of them as a successful install. None gave a frame rate.",
+   "limits": "You build it yourself. There is no ready-made image. Some owners report stutter while dragging windows, and a battery reading that drops to 1%.",
    "github": [
     "https://github.com/UniXNU/UniXNU-sheng"
    ],
@@ -219,8 +289,8 @@
    "platform": "Raspberry Pi",
    "kind": "native",
    "os": "macOS 27.2.1",
-   "date": "2026-12-28",
-   "proof": "code",
+   "date": "2026-12-29",
+   "proof": "seen",
    "f": {
     "desktop": "y",
     "gpu": "y",
@@ -236,8 +306,8 @@
     "what": "59.6 while dragging a Finder window at 1080p, with a 116 peak in a small window. An earlier build, from Dec 16, managed about 18 while dragging."
    },
    "claim": "Two HDMI screens, Safari, Wi-Fi, Ethernet and Bluetooth work. It also runs on the Compute Module 5 and the Pi 500+.",
-   "confirmed": "No outside frame rate or feature test found.",
-   "limits": "HDMI sound is only partly done. Sleep works on the Pi 500+ and on a Pi 5 that starts from a USB disk, but waking with the Pi 5’s power button is untested. New shaders cause pauses.",
+   "confirmed": "In late December, owners reported it running on their own boards, including the iOS simulator and signing in to the App Store. None gave a frame rate.",
+   "limits": "HDMI sound is only partly done. Sleep works on the Pi 500+ and on a Pi 5 that starts from a USB disk, but waking with the Pi 5’s power button is untested. New shaders cause pauses, and large windows can stutter.",
    "github": [
     "https://github.com/Cosmo/pectin"
    ],
@@ -251,8 +321,8 @@
    "platform": "Raspberry Pi",
    "kind": "native",
    "os": "macOS 27.2.1",
-   "date": "2026-12-24",
-   "proof": "older",
+   "date": "2026-12-29",
+   "proof": "seen",
    "f": {
     "desktop": "y",
     "gpu": "y",
@@ -265,11 +335,11 @@
    "fps": {
     "show": "28–30",
     "points": 0.5,
-    "what": "28 to 30 while dragging windows and up to 120 at best, by the project’s own count for version 0.3.0. On Dec 15 Jeff Geerling saw 1 to 2 on his own Pi, using an earlier build. The often quoted 116 is a 3D demo at 1080p."
+    "what": "27.7 to 29.6 while dragging windows, 41 to 53 while scrolling in Safari and up to 120 at best, by the project’s own count. On Dec 15 Jeff Geerling saw 1 to 2 on his own Pi, using an earlier build."
    },
-   "claim": "Xcode, Safari with WebGL, Wi-Fi and Rosetta 2 run in version 0.3.0.",
-   "confirmed": "Jeff Geerling booted an older build on his own Pi 5, with graphics acceleration but only 1 to 2 fps. We found nobody outside the project who has checked version 0.3.0.",
-   "limits": "The desktop can freeze for up to 2.5 seconds. HDMI sound is off by default.",
+   "claim": "Version 0.3.6 runs Xcode, the iPhone Simulator, Safari with WebGL, Firefox, Spotify and Minecraft, with Wi-Fi and Rosetta 2.",
+   "confirmed": "In December, a Pi 500+ owner reported on version 0.3.3 running on their own machine. Jeff Geerling booted an earlier build on his own Pi 5.",
+   "limits": "No sleep and no camera. Bluetooth starts, but mice and headsets need more testing. HDMI sound is only partly done.",
    "github": [
     "https://github.com/Cam396/ProjectMalum"
    ],
@@ -315,8 +385,8 @@
    "platform": "Apple devices",
    "kind": "native",
    "os": "macOS 27.3.1",
-   "date": "2026-12-26",
-   "proof": "code",
+   "date": "2026-12-29",
+   "proof": "seen",
    "f": {
     "desktop": "y",
     "gpu": "y",
@@ -329,11 +399,11 @@
    "fps": {
     "show": null,
     "points": 0,
-    "what": "Not measured. The article mentions 120 Hz support only."
+    "what": "Not measured."
    },
    "claim": "Touch, Apple Pencil, speakers, cameras, Wi-Fi, sleep and external displays work.",
-   "confirmed": "No outside test found.",
-   "limits": "Every start needs a Mac and a small USB board. An older copy of the project page still called the drivers ongoing work.",
+   "confirmed": "On Dec 29, the owner of a 12.9-inch model with the same chip reported macOS 27.3.1 running on it.",
+   "limits": "Every start needs a Mac and a small USB board. The project officially supports the 11-inch model. On the 12.9-inch one, some apps, such as Chrome, crash.",
    "github": [
     "https://github.com/nfzerox/macOSOniPad"
    ],
@@ -347,8 +417,8 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3.1",
-   "date": "2026-12-28",
-   "proof": "code",
+   "date": "2026-12-29",
+   "proof": "seen",
    "f": {
     "desktop": "y",
     "gpu": "y",
@@ -363,9 +433,9 @@
     "points": 1,
     "what": "112 while dragging a window and 115 while scrolling a web page on the Pad 2 Pro’s 120 Hz screen, by the project’s own count for version 1.0.0. There’s no figure for the Pad 3."
    },
-   "claim": "All eight cores, six speakers, the stylus, the keyboard cover and external displays up to 5K work in version 1.0.0.",
-   "confirmed": "No outside test found. The claim that it runs between an M2 and an M3 has no benchmark behind it.",
-   "limits": "You install it yourself, and the tablet downloads Apple’s files during setup. Online system updates and FileVault aren’t supported yet, and only Arm apps run.",
+   "claim": "Version 1.1.0 adds an on-screen keyboard. All eight cores, six speakers, the stylus, the keyboard cover and external displays up to 5K work. It also supports the OPPO Pad 4 Pro.",
+   "confirmed": "Many different owners have reported on versions they run on their own tablets. The claim that it runs between an M2 and an M3 has no benchmark behind it.",
+   "limits": "You install it yourself, and the tablet downloads Apple’s files during setup. Some owners report the keyboard cover dropping out after deep sleep. Online system updates and FileVault aren’t supported yet, and only Arm apps run.",
    "github": [
     "https://github.com/yzddmr6/onepluspad-2pro-macos"
    ],
@@ -385,7 +455,7 @@
     "desktop": "y",
     "gpu": "y",
     "net": "p",
-    "sound": "u",
+    "sound": "n",
     "input": "y",
     "bt": "u",
     "sleep": "u"
@@ -395,9 +465,9 @@
     "points": 1,
     "what": "60 drawing the desktop with an RX 6700 XT and 57 with an RX 460, by Jeff Geerling’s own count."
    },
-   "claim": "126 of 128 cores run, with AMD graphics cards through a new Metal driver called Windfall.",
+   "claim": "Up to 128 cores run, with AMD graphics cards up to the RX 9070 XT and some from Nvidia, such as the RTX 3060.",
    "confirmed": "Jeff Geerling built and measured it himself. No second machine found.",
-   "limits": "Wired network only. Messages, Apple Music and Apple TV don’t run, and long sessions are untested.",
+   "limits": "Wired network only, and no sound over HDMI yet. Using every core takes an extra patch. Messages, Apple Music and Apple TV don’t run, and long sessions are untested.",
    "github": [
     "https://github.com/geerlingguy/macos-on-ampere"
    ],
@@ -423,9 +493,9 @@
     "sleep": "n"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "No figure given. TechSpot says it can’t hold a steady 60."
+    "show": "46–60",
+    "points": 0.5,
+    "what": "46 to 60 in the busiest periods of desktop use, by the project’s own count. These are middle values, so half the time was slower."
    },
    "claim": "Boots from the internal drive with a working keyboard and trackpad.",
    "confirmed": "No outside test found.",
@@ -438,7 +508,7 @@
   {
    "id": "yoga",
    "system": "macos",
-   "name": "Lenovo Yoga Slim 7x",
+   "name": "Lenovo Yoga Slim 7x (private build)",
    "project": "Sinister",
    "platform": "Arm PCs",
    "kind": "native",
@@ -460,7 +530,7 @@
     "what": "Not measured."
    },
    "claim": "All 12 cores, graphics, Wi-Fi 7, Bluetooth and touch work, according to one post on X.",
-   "confirmed": "Unproven. The developer hasn’t said how it boots. A separate public project for the same laptop records unfinished graphics.",
+   "confirmed": "Unproven. The developer hasn’t said how it boots. A separate public project for the same laptop is listed on its own.",
    "limits": "No sound and no sleep.",
    "github": [],
    "art": "laptop",
@@ -476,26 +546,26 @@
    "project": "Leo Zhang",
    "platform": "Android tablets",
    "kind": "native",
-   "os": "macOS 27",
-   "date": "2026-11-11",
+   "os": "macOS 27.3.1",
+   "date": "2026-12-29",
    "proof": "code",
    "f": {
     "desktop": "y",
-    "gpu": "p",
-    "net": "n",
-    "sound": "n",
+    "gpu": "y",
+    "net": "y",
+    "sound": "p",
     "input": "y",
-    "bt": "n",
-    "sleep": "u"
+    "bt": "p",
+    "sleep": "p"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "Not measured."
+    "show": "63–96",
+    "points": 1,
+    "what": "63 while dragging a Finder window slowly and 96 while dragging it fast, by the project’s own count. Moving around Maps gives 42 to 44, and heavy clouds in Weather 22 to 27."
    },
-   "claim": "Starts by itself from an installed copy, with touch and keyboard input.",
-   "confirmed": "No outside test found.",
-   "limits": "This is the state on Nov 11, the newest copy we could read. Wi-Fi, sound and Bluetooth were written but untested, so this entry may be out of date.",
+   "claim": "Version 1.0.0 runs on all eight cores with graphics, Wi-Fi, touch, keyboard and hardware video decoding.",
+   "confirmed": "No outside report of it running found.",
+   "limits": "Sleep still needs testing, and early builds could fail to wake. Sound and Bluetooth are partly checked. Blender’s 3D view is black, the fingerprint reader doesn’t work, and a fresh install erases Android’s data.",
    "github": [
     "https://github.com/lenzhang/UniXNU-xiaomipad8pro"
    ],
@@ -748,7 +818,7 @@
     "net": "p",
     "sound": "u",
     "input": "u",
-    "bt": "u",
+    "bt": "n",
     "sleep": "u"
    },
    "fps": {
@@ -757,7 +827,7 @@
     "what": "Not measured. Safari scored 16.4 in Speedometer 3.1, against 23.6 for Chrome on Android on the same tablet."
    },
    "claim": "macOS runs inside an ordinary Android app, with no unlocking.",
-   "confirmed": "Notebookcheck ran version 0.6, the one listed here. Finder, System Settings and Safari opened.",
+   "confirmed": "Notebookcheck ran version 0.6. Finder, System Settings and Safari opened. The project has since reached 0.12, which we haven’t seen tested.",
    "limits": "Anything that moves breaks up on screen. Downloads, video and the App Store don’t work.",
    "github": [
     "https://github.com/tiann/iDroid"
@@ -776,10 +846,10 @@
    "proof": "code",
    "f": {
     "desktop": "y",
-    "gpu": "n",
-    "net": "u",
-    "sound": "u",
-    "input": "u",
+    "gpu": "p",
+    "net": "y",
+    "sound": "p",
+    "input": "y",
     "bt": "u",
     "sleep": "u"
    },
@@ -788,9 +858,9 @@
     "points": 0,
     "what": "Not measured."
    },
-   "claim": "Apple’s kernel runs as a module inside Linux. Safari, Notes and Spotlight open.",
+   "claim": "Apple’s kernel runs as a module inside Linux. Safari browses the web, and Notes and Spotlight open.",
    "confirmed": "No outside test found.",
-   "limits": "The processor draws everything, because the Nvidia chip isn’t supported.",
+   "limits": "The Nvidia chip can draw some of the picture, but the project gives no speed for it. Sound needs setting up by hand.",
    "github": [
     "https://github.com/AFK-surf/xnulinux"
    ],
@@ -835,8 +905,8 @@
    "project": "NamiOS",
    "platform": "Google Pixel",
    "kind": "native",
-   "os": "iOS 16.7.16",
-   "date": "2026-12-14",
+   "os": "iOS 16.7.16 and 27.3",
+   "date": "2026-12-28",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -851,12 +921,13 @@
    "fps": {
     "show": "80–90",
     "points": 1,
-    "what": "80 to 90 on the Lock Screen, Home Screen, Control Center, Settings and in apps, by the project’s own count. It doesn’t say how it counted. An October build managed about 20 while scrolling Settings."
+    "what": "80 to 90 on the Lock Screen, Home Screen, Control Center, Settings and in apps, by the project’s own count for iOS 16.7.16. It doesn’t say how it counted, and there’s no figure for iOS 27.3 yet."
    },
-   "claim": "Calls with sound both ways, mobile data, texts, Wi-Fi, Bluetooth, cameras, the passcode and Touch ID work.",
+   "claim": "Calls with sound both ways, mobile data, texts, Wi-Fi, Bluetooth, the passcode and Touch ID work. On iOS 27.3 the project lists 17 of 18 parts as working.",
    "confirmed": "No outside test found.",
-   "limits": "It erases Android. Sleep works but still needs tuning.",
+   "limits": "It erases Android. Sleep still needs tuning on iOS 16.7.16. The camera works only in part on iOS 27.3.",
    "github": [
+    "https://github.com/DenialOfGravity/NamiOS",
     "https://github.com/DenialOfGravity/ios-redfin"
    ],
    "art": "phone"
@@ -964,7 +1035,7 @@
   {
    "id": "s20",
    "system": "ios",
-   "name": "Galaxy S20 (Exynos)",
+   "name": "Galaxy S20 series (Exynos)",
    "project": "Jesvi-iOS",
    "platform": "Samsung Galaxy",
    "kind": "native",
@@ -988,7 +1059,7 @@
     "vague": true
    },
    "claim": "Calls, texts, mobile data, Wi-Fi, Bluetooth, cameras, sound and the passcode work.",
-   "confirmed": "No outside test found.",
+   "confirmed": "No outside test found. The project lists the S20, S20+ and S20 Ultra as tested, and the S20 5G as untested.",
    "limits": "Touch ID doesn’t unlock the phone. App Store downloads, iMessage and FaceTime don’t work.",
    "github": [
     "https://github.com/jesvi-eulah/Jesvi-iOS"
@@ -1076,7 +1147,7 @@
     "gpu": "p",
     "net": "y",
     "sound": "y",
-    "cell": "u",
+    "cell": "n",
     "input": "y",
     "bt": "y",
     "sleep": "u"
@@ -1088,7 +1159,7 @@
    },
    "claim": "Sound, Wi-Fi, Bluetooth audio, vibration, sensors and the passcode work.",
    "confirmed": "No outside test found.",
-   "limits": "Metal works in part. Nothing is said about calls.",
+   "limits": "No calls or mobile data. The graphics chip draws the interface, but Metal works only in part.",
    "github": [
     "https://github.com/olivia-hye/scion-greatlte"
    ],
@@ -1102,26 +1173,26 @@
    "platform": "Xiaomi, POCO and Redmi",
    "kind": "native",
    "os": "iOS 27.2",
-   "date": null,
+   "date": "2026-12-21",
    "proof": "code",
    "f": {
     "desktop": "y",
-    "gpu": "y",
+    "gpu": "p",
     "net": "y",
     "sound": "y",
-    "cell": "p",
+    "cell": "n",
     "input": "y",
     "bt": "p",
     "sleep": "u"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "Not measured."
+    "show": "60",
+    "points": 1,
+    "what": "60 on the Home Screen, by the project’s own count, with the processor drawing instead of the graphics chip."
    },
-   "claim": "Metal graphics, Wi-Fi and sound work.",
+   "claim": "Wi-Fi and sound work, and Metal draws on the graphics chip with visible faults.",
    "confirmed": "No outside test found.",
-   "limits": "Mobile service is in progress, and Bluetooth audio isn’t finished.",
+   "limits": "No calls, mobile data or camera. Bluetooth audio isn’t finished.",
    "github": [
     "https://github.com/xNekom/hakios-mondrian"
    ],
@@ -1323,6 +1394,687 @@
    "limits": "It needs root access. Sound crackles, and calls and mobile service are in progress.",
    "github": [
     "https://github.com/akshaynexus/OneiOS"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "yoga7x",
+   "system": "macos",
+   "name": "Lenovo Yoga Slim 7x",
+   "project": "Snapdragon-Hackintosh",
+   "platform": "Arm PCs",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-19",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "90",
+    "points": 1,
+    "what": "90 on average while dragging a frosted window over Safari, and 88 in the slowest 1% of frames, by the project’s own count."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, the keyboard and the touchpad work.",
+   "confirmed": "Many owners have reported on it running on their own laptops. One saw dropped frames in Dock animations.",
+   "limits": "Sleep hasn’t been checked. An owner reports speakers cutting out.",
+   "github": [
+    "https://github.com/sqlsec/Snapdragon-Hackintosh"
+   ],
+   "art": "laptop"
+  },
+  {
+   "id": "caihong",
+   "system": "macos",
+   "name": "OnePlus Pad Pro",
+   "project": "UniXNU caihong",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-29",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "p",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": "120–145",
+    "points": 1,
+    "what": "145 while scrolling in Finder, 137 in Mission Control and 120 in the Apps view on a 144 Hz screen, by the project’s own count."
+   },
+   "claim": "Graphics, Wi-Fi, speakers, touch, the keyboard cover and external displays work.",
+   "confirmed": "Two owners reported it running, and one of them built it independently.",
+   "limits": "Bluetooth audio is unchecked. An owner reported it hanging after a night asleep, and others saw brief stutters.",
+   "github": [
+    "https://github.com/breezeczz/UniXNU-caihong"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "caihong2",
+   "system": "macos",
+   "name": "OnePlus Pad Pro (installer version)",
+   "project": "oneplus-pad-pro-macos",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-29",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "p",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured on the desktop. The project gives a figure for a game only, which we don’t count."
+   },
+   "claim": "Version 0.6.67 comes with an installer. Graphics, Wi-Fi, speakers and an external display work.",
+   "confirmed": "Several owners have reported on versions they run.",
+   "limits": "Owners report that versions 0.6.66 and 0.6.67 fail to save files or show a black screen after updating, while 0.6.65 works.",
+   "github": [
+    "https://github.com/xin1104/oneplus-pad-pro-macos"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "y700g4",
+   "system": "macos",
+   "name": "Lenovo Legion Y700 Gen 4",
+   "project": "legion-y700-gen4-macos",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-29",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Version 1.0.2 has graphics, Wi-Fi, Bluetooth, sound and touch.",
+   "confirmed": "Owners have reported on it running on their own tablets.",
+   "limits": "An owner’s screen stayed lit but blank after turning off by itself. Others say Android got stuck restarting after they switched back.",
+   "github": [
+    "https://github.com/chenyuhao0628/legion-y700-gen4-macos"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "tb710fu",
+   "system": "macos",
+   "name": "Lenovo Xiaoxin Pad Pro GT",
+   "project": "UniXNU tb710fu",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": null,
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured on the desktop. The project gives Minecraft figures only, which we don’t count."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, sound and touch work.",
+   "confirmed": "The owner of a 12 GB model has filed many test reports from their own tablet.",
+   "limits": "Sleep is only partly done.",
+   "github": [
+    "https://github.com/limingerf/UniXNU-tb710fu"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "iceland",
+   "system": "macos",
+   "name": "OnePlus Pad 3 Pro",
+   "project": "UniXNU iceland",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-29",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "y"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, sound, touch and sleep work. A separate copy adapts it to the OnePlus Pad 4.",
+   "confirmed": "No outside report of it running found.",
+   "limits": "One owner reports that a 12 GB model doesn’t start.",
+   "github": [
+    "https://github.com/UniXNU/UniXNU-iceland",
+    "https://github.com/mzakamin-hub/UniXNU-iceland"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "uke",
+   "system": "macos",
+   "name": "Xiaomi Pad 7 / POCO Pad X1",
+   "project": "UniXNU uke",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-29",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "y"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, sound, touch and sleep work.",
+   "confirmed": "No clear outside report of it running found.",
+   "limits": "Nobody has published a frame rate.",
+   "github": [
+    "https://github.com/TongHuaQWQ/UniXNU-uke-macOS"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "gt13",
+   "system": "macos",
+   "name": "Lenovo Xiaoxin Pad Pro GT 13",
+   "project": "xiaoxin-gt13-macos",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-29",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "y"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Version 1.0.1 has graphics, Wi-Fi, Bluetooth, sound, touch and sleep.",
+   "confirmed": "No outside report of it running found.",
+   "limits": "Nobody has published a frame rate.",
+   "github": [
+    "https://github.com/liub33960-svg/xiaoxin-gt13-tb378fc-macos"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "gts8",
+   "system": "macos",
+   "name": "Samsung Galaxy Tab S8",
+   "project": "UniXNU gts8wifi",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-14",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": "38",
+    "points": 0.5,
+    "what": "About 38 at best at full resolution, by the project’s own count."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth audio, speakers, touch and both cameras work.",
+   "confirmed": "No outside report of it running found.",
+   "limits": "No sleep or microphones. The speakers are kept quiet and run without Samsung’s own protection. YouTube stutters, and you can’t sign in to an Apple Account.",
+   "github": [
+    "https://github.com/Jakjjeong/UniXNU-gts8wifi"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "pad6max",
+   "system": "macos",
+   "name": "Xiaomi Pad 6 Max 14",
+   "project": "xiaomi-pad6max-macos",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-28",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "p"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Version 1.0.2 has graphics, Wi-Fi, Bluetooth, sound and touch.",
+   "confirmed": "No outside report of it running found.",
+   "limits": "The author paused the installer after some tablets got stuck restarting. External displays don’t work.",
+   "github": [
+    "https://github.com/a414339491-source/xiaomi-pad6max-macos"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "y700g3",
+   "system": "macos",
+   "name": "Lenovo Legion Y700 Gen 3",
+   "project": "y700-gen3-macos",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-12-24",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured on the desktop. The project gives an off-screen graphics test only, which we don’t count."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, sound and touch work.",
+   "confirmed": "On Dec 27, the owner of a 12 GB model reported it running.",
+   "limits": "No sleep.",
+   "github": [
+    "https://github.com/Nothing1024/y700-gen3-macos"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "medion",
+   "system": "macos",
+   "name": "MEDION 14 S1 Elite",
+   "project": "medion-hakintosh",
+   "platform": "Arm PCs",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, microphones, the webcam and the touchpad work. It builds on the Yoga Slim 7x port.",
+   "confirmed": "No outside report of it running found. The project has tried it on one laptop.",
+   "limits": "No sleep, so you shut it down instead. External displays are untested.",
+   "github": [
+    "https://github.com/izhyvaiev/medion-hakintosh"
+   ],
+   "art": "laptop"
+  },
+  {
+   "id": "liuqin",
+   "system": "macos",
+   "name": "Xiaomi Pad 6 Pro",
+   "project": "UniXNU liuqin",
+   "platform": "Android tablets",
+   "kind": "native",
+   "os": "macOS 27.3",
+   "date": "2026-11-26",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "p",
+    "sound": "n",
+    "input": "y",
+    "bt": "p",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "The desktop, graphics and touch work. Wi-Fi finds networks.",
+   "confirmed": "No outside report of it running found.",
+   "limits": "Joining a Wi-Fi network and pairing over Bluetooth are untested. No sound, sleep or camera, and the keyboard cover doesn’t respond.",
+   "github": [
+    "https://github.com/verssionhack/UniXNU-liuqin"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "hyper17",
+   "system": "ios",
+   "name": "Xiaomi 17 Pro Max",
+   "project": "ios-hyper",
+   "platform": "Xiaomi, POCO and Redmi",
+   "kind": "native",
+   "os": "iOS 27",
+   "date": "2026-12-29",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "y",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured. The project lists a 120 Hz screen, which says nothing about how many frames iOS draws."
+   },
+   "claim": "Calls, texts, mobile data, Wi-Fi, Bluetooth, all cameras, the passcode, Face ID and the App Store work. It sits beside Android.",
+   "confirmed": "Many owners have reported on it running on their own phones.",
+   "limits": "It needs an unlocked phone with root access. CarPlay doesn’t work, and WeChat mini programs crash.",
+   "github": [
+    "https://github.com/melvincarroz/ios-hyper"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "x2pro",
+   "system": "ios",
+   "name": "realme X2 Pro",
+   "project": "IOS-26-Hot",
+   "platform": "Other Android phones",
+   "kind": "native",
+   "os": "iOS 26.5.2",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "p",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "40–53",
+    "points": 0.5,
+    "what": "About 40 while scrolling Settings and 53 while swiping home, by the project’s own count."
+   },
+   "claim": "Calls, Wi-Fi, speakers, the microphone and Metal graphics work.",
+   "confirmed": "No outside test found.",
+   "limits": "No mobile data, Bluetooth, camera or GPS. Ordinary App Store apps don’t open.",
+   "github": [
+    "https://github.com/nithinyadavamaraboina-online/IOS-26-Hot"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "violin",
+   "system": "ios",
+   "name": "Xiaomi Pad 7S Pro",
+   "project": "UniXNU violin",
+   "platform": "Tablets",
+   "kind": "native",
+   "os": "iPadOS 27.0.1",
+   "date": "2026-12-23",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "x",
+    "input": "y",
+    "bt": "y",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured for the interface. The project gives camera figures only, which we don’t count."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, touch and both cameras work.",
+   "confirmed": "No outside test found.",
+   "limits": "No sleep. The microphone and Bluetooth audio are in progress.",
+   "github": [
+    "https://github.com/liang1228/UniXNU-violin"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "oppominiios",
+   "system": "ios",
+   "name": "Oppo Pad Mini",
+   "project": "opd2515-ipados27",
+   "platform": "Tablets",
+   "kind": "native",
+   "os": "iPadOS 27.0.1",
+   "date": "2026-12-29",
+   "proof": "seen",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "x",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured for the interface."
+   },
+   "claim": "Graphics, Wi-Fi, AirDrop, Bluetooth, sound, touch and both cameras work.",
+   "confirmed": "Two owners ran late December builds on their own tablets. One saw smooth motion, Wi-Fi and Bluetooth working.",
+   "limits": "The public code is a set of patches and scripts, so you put it together yourself. The App Store opens, but an owner couldn’t sign in or download from it.",
+   "github": [
+    "https://github.com/aigogogo123/opd2515-ipados27-flasher"
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "s9",
+   "system": "ios",
+   "name": "Galaxy S9 (Exynos)",
+   "project": "Scion",
+   "platform": "Samsung Galaxy",
+   "kind": "native",
+   "os": "iOS 16.5",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "n",
+    "input": "y",
+    "bt": "y",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Graphics, Wi-Fi, Bluetooth, sound and the microphone work.",
+   "confirmed": "No outside test found.",
+   "limits": "The phone never sleeps. No calls, texts, rear cameras or headphones.",
+   "github": [
+    "https://github.com/Scion-Project/scion-starlte"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "s8plus",
+   "system": "ios",
+   "name": "Galaxy S8+",
+   "project": "s8plus-ios",
+   "platform": "Samsung Galaxy",
+   "kind": "native",
+   "os": "iOS 27.2.1",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "n",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Metal graphics, Wi-Fi, Bluetooth, the speaker, the microphone, video and the front camera work.",
+   "confirmed": "No outside test found. The project has tried it on one phone.",
+   "limits": "No calls, mobile data, passcode, App Store or rear camera.",
+   "github": [
+    "https://github.com/Cypsix/s8plus-ios"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "veux",
+   "system": "ios",
+   "name": "Redmi Note 11 Pro 5G",
+   "project": "IOS-veux",
+   "platform": "Xiaomi, POCO and Redmi",
+   "kind": "native",
+   "os": "iOS 16.7.16",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "p",
+    "net": "y",
+    "sound": "p",
+    "cell": "n",
+    "input": "y",
+    "bt": "y",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": "26",
+    "points": 0.5,
+    "what": "About 26 with the graphics chip drawing the interface, by the project’s own count."
+   },
+   "claim": "Wi-Fi and Bluetooth audio work, and the graphics chip draws the interface.",
+   "confirmed": "No outside test found. Another owner tried in late December and it didn’t start on their phone.",
+   "limits": "The developer has sold the phone, so work may stop. No calls, mobile data or microphone, and the phone’s own speaker isn’t confirmed. Bluetooth is unstable while Wi-Fi is on.",
+   "github": [
+    "https://github.com/NMattyy/IOS-veux"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "phone3a",
+   "system": "ios",
+   "name": "Nothing Phone (3a)",
+   "project": "iOS-for-nothing-phone3a",
+   "platform": "Other Android phones",
+   "kind": "native",
+   "os": "iOS 16.5",
+   "date": null,
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "cell": "n",
+    "input": "y",
+    "bt": "n",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "Version 4.1 has touch, Wi-Fi, the speaker and the lights on the back, with the graphics chip drawing the interface.",
+   "confirmed": "No outside test found.",
+   "limits": "No Metal, Bluetooth, calls, mobile data, camera or microphone.",
+   "github": [
+    "https://github.com/cheep228/iOS-for-nothing-phone3a"
    ],
    "art": "phone"
   }

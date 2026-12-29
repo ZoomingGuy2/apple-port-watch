@@ -1214,9 +1214,10 @@
     "sleep": "u"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "Not measured on iPadOS."
+    "show": "67–73",
+    "points": 1,
+    "what": "67 to 73 on average, from the project’s own notes. It repeated the same steps by hand on four starts but doesn’t say what the steps were. Dips went as low as 31 to 42.",
+    "vague": true
    },
    "claim": "The same project that runs macOS on this tablet also starts iPadOS, with graphics and touch.",
    "confirmed": "No outside test found.",

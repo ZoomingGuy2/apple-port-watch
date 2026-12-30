@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "systems": {
   "macos": {
    "features": [
@@ -56,6 +56,7 @@
     "Android tablets",
     "Raspberry Pi",
     "Arm PCs",
+    "Intel PCs",
     "Apple devices",
     "Wii and Wii U",
     "PlayStation",
@@ -243,6 +244,13 @@
      "github": [
       "https://github.com/dipa-studio/ios-sweet"
      ]
+    },
+    {
+     "name": "Samsung Galaxy J1 (2016)",
+     "what": "A post on X shows the iOS 7.1.2 Lock Screen. The public code doesn’t say it starts on a real phone.",
+     "github": [
+      "https://github.com/kOtusin/xnu-j1xlte"
+     ]
     }
    ]
   }
@@ -353,7 +361,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-23",
+   "date": "2026-12-30",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -365,13 +373,13 @@
     "sleep": "p"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "Not measured. The screen can be set to 144 Hz, which says nothing about how many frames macOS draws."
+    "show": "117",
+    "points": 1,
+    "what": "Measured by the project over 15 seconds of dragging by touch, full screen, in version 0.2.4."
    },
-   "claim": "AirDrop, both cameras, the stylus, stereo speakers and an external display work in version 0.5.2.",
-   "confirmed": "On Dec 22, a second owner reported Wi-Fi, AirDrop and an external display working. The external display arrived in version 0.5.0 a day earlier, so the build was recent. Nobody else has checked the rest.",
-   "limits": "Deep sleep is unfinished and crashes are possible. Only the 12 GB model has been checked.",
+   "claim": "AirDrop, both cameras, the stylus, stereo speakers and an external display work. Version 0.5.5 adds face unlock.",
+   "confirmed": "On Dec 22, a second owner reported Wi-Fi, AirDrop and an external display working. A reviewer on X used it with a Bluetooth keyboard and the stylus, signed in to iCloud and installed apps from the App Store. Nobody else has checked the frame rate.",
+   "limits": "Deep sleep is unfinished and crashes are possible. The reviewer’s Bluetooth dropped after long use, and installing one app restarted the tablet.",
    "github": [
     "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release"
    ],
@@ -897,6 +905,104 @@
     "https://github.com/khanhduytran0/MacWSBootingGuide"
    ],
    "art": "phone"
+  },
+  {
+   "id": "surfacestudio",
+   "system": "macos",
+   "name": "Surface Laptop Studio (2021)",
+   "project": "blade-native27",
+   "platform": "Intel PCs",
+   "kind": "native",
+   "os": "macOS 27.3.1",
+   "date": "2026-12-28",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "y",
+    "net": "y",
+    "sound": "y",
+    "input": "y",
+    "bt": "p",
+    "sleep": "n"
+   },
+   "fps": {
+    "show": "58",
+    "points": 1,
+    "what": "Counted by the project while a window was dragged by hand, on battery. Plugged in, it reached 60."
+   },
+   "claim": "The Intel version of macOS runs directly on the laptop, with no OpenCore and no virtual machine. Graphics, Wi-Fi, speakers, microphones, camera and touch work.",
+   "confirmed": "Nobody outside the project. It says one person has tested it, on one laptop.",
+   "limits": "No sleep, AirDrop or Software Update, crashes still happen, and few Bluetooth devices have been tried. You build it yourself. The same project also runs on a Razer Blade 15 from 2021, with no Bluetooth.",
+   "github": [
+    "https://github.com/Dippy1234/blade-native27"
+   ],
+   "art": "laptop"
+  },
+  {
+   "id": "henge",
+   "system": "macos",
+   "name": "iPhone 17 Pro",
+   "project": "Henge",
+   "platform": "Apple devices",
+   "kind": "layer",
+   "os": "macOS 15.6.1",
+   "date": "2026-12-30",
+   "proof": "code",
+   "f": {
+    "desktop": "y",
+    "gpu": "p",
+    "net": "y",
+    "sound": "u",
+    "input": "y",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "macOS runs inside an app on the iPhone or iPad, with a touch trackpad, keyboard and mouse. macOS 26 and 27 start too, and 27 is the slowest.",
+   "confirmed": "Nobody outside the project that we’ve found.",
+   "limits": "Some apps may draw wrongly, and you can’t sign in to an Apple Account. It needs about 43 GB free and a way to turn on JIT, which iOS normally blocks.",
+   "github": [
+    "https://github.com/Leviidev/Henge"
+   ],
+   "art": "phone"
+  },
+  {
+   "id": "ccr2116",
+   "system": "macos",
+   "name": "MikroTik CCR2116 router",
+   "project": "Bryan Scott",
+   "platform": "Other hardware",
+   "kind": "layer",
+   "os": "macOS, version not given",
+   "date": "2026-12-30",
+   "proof": "claim",
+   "f": {
+    "desktop": "y",
+    "gpu": "u",
+    "net": "u",
+    "sound": "u",
+    "input": "p",
+    "bt": "u",
+    "sleep": "u"
+   },
+   "fps": {
+    "show": null,
+    "points": 0,
+    "what": "Not measured."
+   },
+   "claim": "macOS runs in a virtual machine on a 16-core network router with 16 GB of memory. The picture shows TextEdit, Calculator and Activity Monitor open.",
+   "confirmed": "Unproven. All we have is one post and its picture.",
+   "limits": "Its maker says it’s slow. The router has no screen, so you see macOS from another computer.",
+   "github": [],
+   "art": "box",
+   "seen": {
+    "name": "Bryan Scott’s post on X",
+    "url": "https://x.com/sirbryan/status/2138064137259499852"
+   }
   },
   {
    "id": "pixel5",

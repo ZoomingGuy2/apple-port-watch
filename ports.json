@@ -219,7 +219,7 @@
     },
     {
      "name": "POCO X3 Pro",
-     "what": "Claims a lot, but its own status table contradicts itself.",
+     "what": "Its status table, rewritten on Dec 29, shows iOS 16.5 starting with graphics and Wi-Fi. Sound and Bluetooth aren’t listed, and calls aren’t confirmed.",
      "github": [
       "https://github.com/nomorecoolnicknames/hackios-xnu-kernel-vayu"
      ]
@@ -457,7 +457,7 @@
    "platform": "Arm PCs",
    "kind": "native",
    "os": "macOS 27.2.1",
-   "date": "2026-12-24",
+   "date": "2026-12-30",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -475,7 +475,7 @@
    },
    "claim": "Up to 128 cores run, with AMD graphics cards up to the RX 9070 XT and some from Nvidia, such as the RTX 3060.",
    "confirmed": "Jeff Geerling built and measured it himself. No second machine found.",
-   "limits": "Wired network only, and no sound over HDMI yet. Using every core takes an extra patch. Messages, Apple Music and Apple TV don’t run, and long sessions are untested.",
+   "limits": "Wired network only, and no sound over HDMI yet. Using every core takes an extra patch. Messages, Apple Music and Apple TV don’t run, and long sessions are untested. Jeff Geerling is moving support for the Astra into Project Malum, step by step.",
    "github": [
     "https://github.com/geerlingguy/macos-on-ampere"
    ],
@@ -555,15 +555,15 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3.1",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "proof": "code",
    "f": {
     "desktop": "y",
     "gpu": "y",
     "net": "y",
-    "sound": "p",
+    "sound": "y",
     "input": "y",
-    "bt": "p",
+    "bt": "y",
     "sleep": "p"
    },
    "fps": {
@@ -571,9 +571,9 @@
     "points": 1,
     "what": "63 while dragging a Finder window slowly and 96 while dragging it fast, by the project’s own count. Moving around Maps gives 42 to 44, and heavy clouds in Weather 22 to 27."
    },
-   "claim": "Version 1.0.0 runs on all eight cores with graphics, Wi-Fi, touch, keyboard and hardware video decoding.",
+   "claim": "Version 1.3.2 runs on all eight cores with graphics, Wi-Fi, touch, keyboard, four speakers and microphones, Bluetooth, external displays and hardware video decoding.",
    "confirmed": "No outside report of it running found.",
-   "limits": "Sleep still needs testing, and early builds could fail to wake. Sound and Bluetooth are partly checked. Blender’s 3D view is black, the fingerprint reader doesn’t work, and a fresh install erases Android’s data.",
+   "limits": "Sleep works with the cover closed and the screen off, but deeper power saving is still in progress, and early builds could fail to wake. Blender’s 3D view is black, the fingerprint reader doesn’t work, and a fresh install erases Android’s data.",
    "github": [
     "https://github.com/lenzhang/UniXNU-xiaomipad8pro"
    ],
@@ -1575,7 +1575,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -1591,9 +1591,9 @@
     "points": 0,
     "what": "Not measured on the desktop. The project gives a figure for a game only, which we don’t count."
    },
-   "claim": "Version 0.6.67 comes with an installer. Graphics, Wi-Fi, speakers and an external display work.",
+   "claim": "Version 0.6.70 comes with an installer. Graphics, Wi-Fi, speakers and an external display work.",
    "confirmed": "Several owners have reported on versions they run.",
-   "limits": "Owners report that versions 0.6.66 and 0.6.67 fail to save files or show a black screen after updating, while 0.6.65 works.",
+   "limits": "Owners report that versions 0.6.66 and 0.6.67 fail to save files or show a black screen after updating, while 0.6.65 works. Versions 0.6.69 and 0.6.70 say they fix this, which no owner has confirmed yet.",
    "github": [
     "https://github.com/xin1104/oneplus-pad-pro-macos"
    ],
@@ -1607,7 +1607,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -1623,7 +1623,7 @@
     "points": 0,
     "what": "Not measured."
    },
-   "claim": "Version 1.0.2 has graphics, Wi-Fi, Bluetooth, sound and touch.",
+   "claim": "Version 1.0.6 has graphics, Wi-Fi, Bluetooth, sound and touch.",
    "confirmed": "Owners have reported on it running on their own tablets.",
    "limits": "An owner’s screen stayed lit but blank after turning off by itself. Others say Android got stuck restarting after they switched back.",
    "github": [
@@ -1800,7 +1800,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -1816,9 +1816,9 @@
     "points": 0,
     "what": "Not measured."
    },
-   "claim": "Version 1.0.2 has graphics, Wi-Fi, Bluetooth, sound and touch.",
+   "claim": "Version 1.1.0 has graphics, Wi-Fi, Bluetooth, sound and touch, and brings back the installer.",
    "confirmed": "No outside report of it running found.",
-   "limits": "The author paused the installer after some tablets got stuck restarting. External displays don’t work.",
+   "limits": "Version 1.1.0 says it fixes tablets getting stuck restarting, which no owner has confirmed yet. External displays don’t work.",
    "github": [
     "https://github.com/a414339491-source/xiaomi-pad6max-macos"
    ],

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "systems": {
   "macos": {
    "features": [
@@ -425,7 +425,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3.1",
-   "date": "2026-12-29",
+   "date": "2026-12-31",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -441,7 +441,7 @@
     "points": 1,
     "what": "112 while dragging a window and 115 while scrolling a web page on the Pad 2 Pro’s 120 Hz screen, by the project’s own count for version 1.0.0. There’s no figure for the Pad 3."
    },
-   "claim": "Version 1.1.0 adds an on-screen keyboard. All eight cores, six speakers, the stylus, the keyboard cover and external displays up to 5K work. It also supports the OPPO Pad 4 Pro.",
+   "claim": "Version 1.2.0 adds Docker and Linux virtual machines and more desktop sizes on external displays. All eight cores, six speakers, the stylus, the keyboard cover and external displays up to 5K work. It also supports the OPPO Pad 4 Pro.",
    "confirmed": "Many different owners have reported on versions they run on their own tablets. The claim that it runs between an M2 and an M3 has no benchmark behind it.",
    "limits": "You install it yourself, and the tablet downloads Apple’s files during setup. Some owners report the keyboard cover dropping out after deep sleep. Online system updates and FileVault aren’t supported yet, and only Arm apps run.",
    "github": [
@@ -555,7 +555,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3.1",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -571,7 +571,7 @@
     "points": 1,
     "what": "63 while dragging a Finder window slowly and 96 while dragging it fast, by the project’s own count. Moving around Maps gives 42 to 44, and heavy clouds in Weather 22 to 27."
    },
-   "claim": "Version 1.3.2 runs on all eight cores with graphics, Wi-Fi, touch, keyboard, four speakers and microphones, Bluetooth, external displays and hardware video decoding.",
+   "claim": "Version 1.3.6 runs on all eight cores with graphics, Wi-Fi, touch, keyboard, four speakers and microphones, Bluetooth, external displays and hardware video decoding.",
    "confirmed": "No outside report of it running found.",
    "limits": "Sleep works with the cover closed and the screen off, but deeper power saving is still in progress, and early builds could fail to wake. Blender’s 3D view is black, the fingerprint reader doesn’t work, and a fresh install erases Android’s data.",
    "github": [
@@ -1575,7 +1575,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -1591,9 +1591,9 @@
     "points": 0,
     "what": "Not measured on the desktop. The project gives a figure for a game only, which we don’t count."
    },
-   "claim": "Version 0.6.70 comes with an installer. Graphics, Wi-Fi, speakers and an external display work.",
+   "claim": "Version 0.6.80 comes with an installer. Graphics, Wi-Fi, speakers and an external display work.",
    "confirmed": "Several owners have reported on versions they run.",
-   "limits": "Owners report that versions 0.6.66 and 0.6.67 fail to save files or show a black screen after updating, while 0.6.65 works. Versions 0.6.69 and 0.6.70 say they fix this, which no owner has confirmed yet.",
+   "limits": "Owners report that versions 0.6.66 and 0.6.67 fail to save files or show a black screen after updating, while 0.6.65 works. Later versions say they fix this, and 0.6.80 says it fixes Wi-Fi switching off and restarts soon after reaching the desktop. No owner has confirmed these fixes yet.",
    "github": [
     "https://github.com/xin1104/oneplus-pad-pro-macos"
    ],
@@ -1607,7 +1607,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -1623,7 +1623,7 @@
     "points": 0,
     "what": "Not measured."
    },
-   "claim": "Version 1.0.6 has graphics, Wi-Fi, Bluetooth, sound and touch.",
+   "claim": "Version 1.1.0 has graphics, Wi-Fi, Bluetooth, sound and touch.",
    "confirmed": "Owners have reported on it running on their own tablets.",
    "limits": "An owner’s screen stayed lit but blank after turning off by itself. Others say Android got stuck restarting after they switched back.",
    "github": [
@@ -1736,7 +1736,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-29",
+   "date": "2026-12-31",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -1748,13 +1748,13 @@
     "sleep": "y"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "Not measured."
+    "show": "109–116",
+    "points": 1,
+    "what": "About 109 while dragging a window on the desktop and about 116 while scrolling in Safari, on the 120 Hz screen, by the project’s own count. System Settings and Chrome still scroll at 60."
    },
-   "claim": "Version 1.0.1 has graphics, Wi-Fi, Bluetooth, sound, touch and sleep.",
+   "claim": "Version 1.2.0 has graphics, Wi-Fi, Bluetooth, sound, touch and sleep, with about 2% of the battery used overnight while asleep. Its source code is now public.",
    "confirmed": "No outside report of it running found.",
-   "limits": "Nobody has published a frame rate.",
+   "limits": "System Settings and Chrome scroll at only 60 fps. Some newer parts, such as both cameras and external displays, are still marked as waiting for review.",
    "github": [
     "https://github.com/liub33960-svg/xiaoxin-gt13-tb378fc-macos"
    ],
@@ -1864,7 +1864,7 @@
    "platform": "Arm PCs",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": null,
+   "date": "2026-12-31",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -1873,16 +1873,16 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
-    "sleep": "n"
+    "sleep": "y"
    },
    "fps": {
     "show": null,
     "points": 0,
     "what": "Not measured."
    },
-   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, microphones, the webcam and the touchpad work. It builds on the Yoga Slim 7x port.",
+   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, microphones, the webcam, the touchpad and sleep with the lid closed work. It builds on the Yoga Slim 7x port.",
    "confirmed": "No outside report of it running found. The project has tried it on one laptop.",
-   "limits": "No sleep, so you shut it down instead. External displays are untested.",
+   "limits": "Asleep it draws about 1.7 W, where Windows needs 0.2 W. External displays are untested, and there’s no fingerprint reader.",
    "github": [
     "https://github.com/izhyvaiev/medion-hakintosh"
    ],
@@ -1994,7 +1994,7 @@
    "platform": "Tablets",
    "kind": "native",
    "os": "iPadOS 27.0.1",
-   "date": "2026-12-23",
+   "date": "2026-12-31",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -2007,13 +2007,13 @@
     "sleep": "n"
    },
    "fps": {
-    "show": null,
-    "points": 0,
-    "what": "Not measured for the interface. The project gives camera figures only, which we don’t count."
+    "show": "112–114",
+    "points": 1,
+    "what": "114 while scrolling Settings, 114 flicking between Home Screen pages and 112 dragging on the Home Screen, by the project’s own count on its 120 Hz screen. Opening Spotlight gives 93."
    },
-   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, touch and both cameras work.",
+   "claim": "Graphics, Wi-Fi, Bluetooth, four speakers, the microphone, touch and both cameras work.",
    "confirmed": "No outside test found.",
-   "limits": "No sleep. The microphone and Bluetooth audio are in progress.",
+   "limits": "No sleep, though it saves power with the screen off. Bluetooth headphones aren’t listed as working.",
    "github": [
     "https://github.com/liang1228/UniXNU-violin"
    ],

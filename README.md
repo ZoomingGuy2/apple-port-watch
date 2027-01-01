@@ -23,7 +23,7 @@ Edit `ports.json` and open a pull request. The easiest start is to copy an exist
 | `date` | When the entry was last true, as `YYYY-MM-DD`, or `null` |
 | `proof` | `seen` if someone outside the project ran this version or one with the same features and speed, `older` if they ran only an older build, `code` if only the project says so and its code is public, `claim` if it's one person's word |
 | `seen` | Only with `claim`: the `name` and `url` of the page where the claim was made. The label on the site links there. Use the person's own post where you can. It's the only link that may go outside GitHub |
-| `f` | Each feature: `y` works, `p` partly, `n` doesn't work, `u` not stated, `x` left out of the score because it doesn't apply. iOS entries also have `cell`, for calls and data, which is `x` on anything but a phone |
+| `f` | Each feature: `y` works, `p` partly, `n` doesn't work, `u` not stated, `x` left out of the score because it doesn't apply. iOS entries also have `cell`, for calls and data, which is `x` on anything but a phone. `finger` is the fingerprint reader: `y` if Touch ID unlocks the device, `p` if it only adds a finger or unlocks through the project’s own software, `x` if the device has no reader. Face unlock doesn’t count |
 | `fps` | `show` is the figure or `null`, `points` is explained below, and `what` says what was measured. Add `"bench": true` if it comes from a benchmark, or `"vague": true` if the project doesn't say what it measured |
 | `claim`, `confirmed`, `limits` | One or two plain sentences each |
 | `github` | A list of the project's GitHub links. Leave it empty and the site says "Private build" |

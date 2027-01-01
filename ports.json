@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "systems": {
   "macos": {
    "features": [
@@ -44,6 +44,12 @@
      "label": "Bluetooth",
      "weight": 5,
      "about": "Pairs with accessories"
+    },
+    {
+     "key": "finger",
+     "label": "Fingerprint",
+     "weight": 5,
+     "about": "Touch ID unlocks it. Left out where there’s no reader"
     },
     {
      "key": "sleep",
@@ -166,6 +172,12 @@
      "about": "Pairs with accessories"
     },
     {
+     "key": "finger",
+     "label": "Fingerprint",
+     "weight": 5,
+     "about": "Touch ID unlocks it. Left out where there’s no reader"
+    },
+    {
      "key": "sleep",
      "label": "Sleep",
      "weight": 5,
@@ -273,6 +285,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "y",
     "sleep": "y"
    },
    "fps": {
@@ -297,7 +310,7 @@
    "platform": "Raspberry Pi",
    "kind": "native",
    "os": "macOS 27.2.1",
-   "date": "2026-12-29",
+   "date": "2027-01-01",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -306,6 +319,7 @@
     "sound": "p",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -313,7 +327,7 @@
     "points": 1,
     "what": "59.6 while dragging a Finder window at 1080p, with a 116 peak in a small window. An earlier build, from Dec 16, managed about 18 while dragging."
    },
-   "claim": "Two HDMI screens, Safari, Wi-Fi, Ethernet and Bluetooth work. It also runs on the Compute Module 5 and the Pi 500+.",
+   "claim": "Two HDMI screens, Safari, Wi-Fi, Ethernet and Bluetooth work. Sound cards on the 40-pin header now play and record, though real cards are still being tested. It also runs on the Compute Module 5 and the Pi 500+.",
    "confirmed": "In late December, owners reported it running on their own boards, including the iOS simulator and signing in to the App Store. None gave a frame rate.",
    "limits": "HDMI sound is only partly done. Sleep works on the Pi 500+ and on a Pi 5 that starts from a USB disk, but waking with the Pi 5’s power button is untested. New shaders cause pauses, and large windows can stutter.",
    "github": [
@@ -329,7 +343,7 @@
    "platform": "Raspberry Pi",
    "kind": "native",
    "os": "macOS 27.2.1",
-   "date": "2026-12-29",
+   "date": "2027-01-01",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -338,6 +352,7 @@
     "sound": "p",
     "input": "y",
     "bt": "p",
+    "finger": "x",
     "sleep": "n"
    },
    "fps": {
@@ -345,7 +360,7 @@
     "points": 0.5,
     "what": "27.7 to 29.6 while dragging windows, 41 to 53 while scrolling in Safari and up to 120 at best, by the project’s own count. On Dec 15 Jeff Geerling saw 1 to 2 on his own Pi, using an earlier build."
    },
-   "claim": "Version 0.3.6 runs Xcode, the iPhone Simulator, Safari with WebGL, Firefox, Spotify and Minecraft, with Wi-Fi and Rosetta 2.",
+   "claim": "Its installer now sets up version 0.3.7. Version 0.3.6 runs Xcode, the iPhone Simulator, Safari with WebGL, Firefox, Spotify and Minecraft, with Wi-Fi and Rosetta 2.",
    "confirmed": "In December, a Pi 500+ owner reported on version 0.3.3 running on their own machine. Jeff Geerling booted an earlier build on his own Pi 5.",
    "limits": "No sleep and no camera. Bluetooth starts, but mice and headsets need more testing. HDMI sound is only partly done.",
    "github": [
@@ -370,6 +385,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -402,6 +418,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "y"
    },
    "fps": {
@@ -425,7 +442,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3.1",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -434,6 +451,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -441,7 +459,7 @@
     "points": 1,
     "what": "112 while dragging a window and 115 while scrolling a web page on the Pad 2 Pro’s 120 Hz screen, by the project’s own count for version 1.0.0. There’s no figure for the Pad 3."
    },
-   "claim": "Version 1.2.0 adds Docker and Linux virtual machines and more desktop sizes on external displays. All eight cores, six speakers, the stylus, the keyboard cover and external displays up to 5K work. It also supports the OPPO Pad 4 Pro.",
+   "claim": "Version 1.3.0 can update itself from the desktop, adds Apple’s Metal 3 graphics features and lets the on-screen keyboard work as a trackpad. All eight cores, six speakers, the stylus, the keyboard cover and external displays up to 5K work. It also supports the OPPO Pad 4 Pro.",
    "confirmed": "Many different owners have reported on versions they run on their own tablets. The claim that it runs between an M2 and an M3 has no benchmark behind it.",
    "limits": "You install it yourself, and the tablet downloads Apple’s files during setup. Some owners report the keyboard cover dropping out after deep sleep. Online system updates and FileVault aren’t supported yet, and only Arm apps run.",
    "github": [
@@ -466,6 +484,7 @@
     "sound": "n",
     "input": "y",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -498,6 +517,7 @@
     "sound": "n",
     "input": "y",
     "bt": "n",
+    "finger": "x",
     "sleep": "n"
    },
    "fps": {
@@ -530,6 +550,7 @@
     "sound": "n",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "n"
    },
    "fps": {
@@ -555,7 +576,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3.1",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -564,6 +585,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "p"
    },
    "fps": {
@@ -571,9 +593,9 @@
     "points": 1,
     "what": "63 while dragging a Finder window slowly and 96 while dragging it fast, by the project’s own count. Moving around Maps gives 42 to 44, and heavy clouds in Weather 22 to 27."
    },
-   "claim": "Version 1.3.6 runs on all eight cores with graphics, Wi-Fi, touch, keyboard, four speakers and microphones, Bluetooth, external displays and hardware video decoding.",
+   "claim": "Version 1.3.9 runs on all eight cores with graphics, Wi-Fi, touch, keyboard, four speakers and microphones, Bluetooth, external displays and hardware video decoding.",
    "confirmed": "No outside report of it running found.",
-   "limits": "Sleep works with the cover closed and the screen off, but deeper power saving is still in progress, and early builds could fail to wake. Blender’s 3D view is black, the fingerprint reader doesn’t work, and a fresh install erases Android’s data.",
+   "limits": "Sleep works with the cover closed and the screen off, but deeper power saving is still in progress, and early builds could fail to wake. Blender’s 3D view is black. Fingerprint unlock is new in 1.3.9 but hasn’t been tried on a tablet yet, and a fresh install erases Android’s data.",
    "github": [
     "https://github.com/lenzhang/UniXNU-xiaomipad8pro"
    ],
@@ -596,6 +618,7 @@
     "sound": "p",
     "input": "y",
     "bt": "n",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -628,6 +651,7 @@
     "sound": "p",
     "input": "y",
     "bt": "n",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -661,6 +685,7 @@
     "sound": "n",
     "input": "y",
     "bt": "n",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -693,6 +718,7 @@
     "sound": "u",
     "input": "u",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -727,6 +753,7 @@
     "sound": "n",
     "input": "p",
     "bt": "n",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -761,6 +788,7 @@
     "sound": "u",
     "input": "u",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -795,6 +823,7 @@
     "sound": "u",
     "input": "y",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -827,6 +856,7 @@
     "sound": "u",
     "input": "u",
     "bt": "n",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -859,6 +889,7 @@
     "sound": "p",
     "input": "y",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -891,6 +922,7 @@
     "sound": "u",
     "input": "p",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -923,6 +955,7 @@
     "sound": "y",
     "input": "y",
     "bt": "p",
+    "finger": "x",
     "sleep": "n"
    },
    "fps": {
@@ -955,6 +988,7 @@
     "sound": "u",
     "input": "y",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -987,6 +1021,7 @@
     "sound": "u",
     "input": "p",
     "bt": "u",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -1022,6 +1057,7 @@
     "cell": "y",
     "input": "y",
     "bt": "y",
+    "finger": "y",
     "sleep": "p"
    },
    "fps": {
@@ -1056,6 +1092,7 @@
     "cell": "y",
     "input": "y",
     "bt": "p",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1089,6 +1126,7 @@
     "cell": "x",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "y"
    },
    "fps": {
@@ -1123,6 +1161,7 @@
     "cell": "n",
     "input": "y",
     "bt": "y",
+    "finger": "y",
     "sleep": "u"
    },
    "fps": {
@@ -1156,6 +1195,7 @@
     "cell": "y",
     "input": "y",
     "bt": "y",
+    "finger": "p",
     "sleep": "u"
    },
    "fps": {
@@ -1190,6 +1230,7 @@
     "cell": "y",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1223,6 +1264,7 @@
     "cell": "p",
     "input": "y",
     "bt": "n",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1256,6 +1298,7 @@
     "cell": "n",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1289,6 +1332,7 @@
     "cell": "n",
     "input": "y",
     "bt": "p",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1322,6 +1366,7 @@
     "cell": "n",
     "input": "y",
     "bt": "n",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -1355,6 +1400,7 @@
     "cell": "n",
     "input": "y",
     "bt": "n",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -1388,6 +1434,7 @@
     "cell": "x",
     "input": "y",
     "bt": "u",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1422,6 +1469,7 @@
     "cell": "x",
     "input": "y",
     "bt": "n",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -1455,6 +1503,7 @@
     "cell": "u",
     "input": "y",
     "bt": "p",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1488,6 +1537,7 @@
     "cell": "p",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -1520,6 +1570,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -1552,6 +1603,7 @@
     "sound": "y",
     "input": "y",
     "bt": "p",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -1575,7 +1627,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -1584,6 +1636,7 @@
     "sound": "y",
     "input": "y",
     "bt": "p",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -1591,7 +1644,7 @@
     "points": 0,
     "what": "Not measured on the desktop. The project gives a figure for a game only, which we don’t count."
    },
-   "claim": "Version 0.6.80 comes with an installer. Graphics, Wi-Fi, speakers and an external display work.",
+   "claim": "Version 0.6.88 comes with an installer. Graphics, Wi-Fi, speakers and an external display work.",
    "confirmed": "Several owners have reported on versions they run.",
    "limits": "Owners report that versions 0.6.66 and 0.6.67 fail to save files or show a black screen after updating, while 0.6.65 works. Later versions say they fix this, and 0.6.80 says it fixes Wi-Fi switching off and restarts soon after reaching the desktop. No owner has confirmed these fixes yet.",
    "github": [
@@ -1607,7 +1660,7 @@
    "platform": "Android tablets",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "proof": "seen",
    "f": {
     "desktop": "y",
@@ -1616,6 +1669,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -1623,7 +1677,7 @@
     "points": 0,
     "what": "Not measured."
    },
-   "claim": "Version 1.1.0 has graphics, Wi-Fi, Bluetooth, sound and touch.",
+   "claim": "Version 1.1.3 has graphics, Wi-Fi, Bluetooth, sound and touch.",
    "confirmed": "Owners have reported on it running on their own tablets.",
    "limits": "An owner’s screen stayed lit but blank after turning off by itself. Others say Android got stuck restarting after they switched back.",
    "github": [
@@ -1648,6 +1702,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "p"
    },
    "fps": {
@@ -1680,6 +1735,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "y"
    },
    "fps": {
@@ -1713,6 +1769,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "y"
    },
    "fps": {
@@ -1735,8 +1792,8 @@
    "project": "xiaoxin-gt13-macos",
    "platform": "Android tablets",
    "kind": "native",
-   "os": "macOS 27.3",
-   "date": "2026-12-31",
+   "os": "macOS 27.3.1",
+   "date": "2027-01-01",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -1745,6 +1802,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "y"
    },
    "fps": {
@@ -1752,7 +1810,7 @@
     "points": 1,
     "what": "About 109 while dragging a window on the desktop and about 116 while scrolling in Safari, on the 120 Hz screen, by the project’s own count. System Settings and Chrome still scroll at 60."
    },
-   "claim": "Version 1.2.0 has graphics, Wi-Fi, Bluetooth, sound, touch and sleep, with about 2% of the battery used overnight while asleep. Its source code is now public.",
+   "claim": "Version 1.3.0, on macOS 27.3.1, has graphics, Wi-Fi, Bluetooth, sound, touch and sleep, with about 2% of the battery used overnight while asleep. Its source code is public.",
    "confirmed": "No outside report of it running found.",
    "limits": "System Settings and Chrome scroll at only 60 fps. Some newer parts, such as both cameras and external displays, are still marked as waiting for review.",
    "github": [
@@ -1777,6 +1835,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "n"
    },
    "fps": {
@@ -1809,6 +1868,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "n",
     "sleep": "p"
    },
    "fps": {
@@ -1841,6 +1901,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "n"
    },
    "fps": {
@@ -1864,7 +1925,7 @@
    "platform": "Arm PCs",
    "kind": "native",
    "os": "macOS 27.3",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "proof": "code",
    "f": {
     "desktop": "y",
@@ -1873,6 +1934,7 @@
     "sound": "y",
     "input": "y",
     "bt": "y",
+    "finger": "p",
     "sleep": "y"
    },
    "fps": {
@@ -1880,9 +1942,9 @@
     "points": 0,
     "what": "Not measured."
    },
-   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, microphones, the webcam, the touchpad and sleep with the lid closed work. It builds on the Yoga Slim 7x port.",
+   "claim": "Graphics, Wi-Fi, Bluetooth, speakers, microphones, the webcam, the touchpad, the fingerprint reader and sleep with the lid closed work. It builds on the Yoga Slim 7x port.",
    "confirmed": "No outside report of it running found. The project has tried it on one laptop.",
-   "limits": "Asleep it draws about 1.7 W, where Windows needs 0.2 W. External displays are untested, and there’s no fingerprint reader.",
+   "limits": "Asleep it draws about 0.54 W, where Windows needs 0.2 W. The fingerprint reader unlocks the lock screen but isn’t Touch ID. External displays are untested.",
    "github": [
     "https://github.com/izhyvaiev/medion-hakintosh"
    ],
@@ -1905,6 +1967,7 @@
     "sound": "n",
     "input": "y",
     "bt": "p",
+    "finger": "x",
     "sleep": "n"
    },
    "fps": {
@@ -1938,6 +2001,7 @@
     "cell": "y",
     "input": "y",
     "bt": "y",
+    "finger": "n",
     "sleep": "u"
    },
    "fps": {
@@ -1971,6 +2035,7 @@
     "cell": "p",
     "input": "y",
     "bt": "n",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -2004,6 +2069,7 @@
     "cell": "x",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "n"
    },
    "fps": {
@@ -2037,6 +2103,7 @@
     "cell": "x",
     "input": "y",
     "bt": "y",
+    "finger": "x",
     "sleep": "u"
    },
    "fps": {
@@ -2070,6 +2137,7 @@
     "cell": "n",
     "input": "y",
     "bt": "y",
+    "finger": "n",
     "sleep": "n"
    },
    "fps": {
@@ -2103,6 +2171,7 @@
     "cell": "n",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -2136,6 +2205,7 @@
     "cell": "n",
     "input": "y",
     "bt": "y",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
@@ -2169,6 +2239,7 @@
     "cell": "n",
     "input": "y",
     "bt": "n",
+    "finger": "u",
     "sleep": "u"
    },
    "fps": {
